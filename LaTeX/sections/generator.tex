@@ -1,0 +1,56 @@
+\section{Canonical generator and eighth-order effective Hamiltonian}\label{sec:generator}
+
+\subsection{Keeping the coordinates fixed}
+At zero coupling the 160 shortest six-occupation states in Section~\ref{sec:model} define an isometric embedding \(J\) into the microscopic space. Let \(\Pi(t)\) project onto the band that evolves from these states. The spectrum of the band alone leaves open how to represent a local disturbance in it. We project each column of \(J\) into the band and orthonormalize the resulting columns symmetrically. Writing \(A(t)=H(t)-E_*I=D+tV\), we obtain
+\begin{equation}\label{eq:canonical}
+ G=J^\dagger\Pi J,\qquad F=\Pi JG^{-1/2},\qquad
+ K(t)=\frac{F^\dagger A(t)F}{t^2}.
+\end{equation}
+Whenever \(G>0\), we have \(F^\dagger F=I\), \(FF^\dagger=\Pi\) and \(J^\dagger F=G^{1/2}>0\). The last condition fixes the unitary freedom within the band. In particular we can compare matrices at different orders in the original covering and spin coordinates.
+
+For real coupling the direct rotation from the band back to the seed space is
+\[
+ U_{\rm SW}=\big[(2JJ^\dagger-I)(2\Pi-I)\big]^{1/2},
+\]
+with the principal square root. In each principal plane, projecting a seed vector onto the band multiplies its length by the cosine of the principal angle. The factor \(G^{-1/2}\) divides out precisely this cosine, so \(F=U_{\rm SW}^\dagger J\). Thus \(t^2K\) is the Schrieffer--Wolff effective Hamiltonian in seed coordinates after the energy shift \cite[Definition~3.1]{bravyi}. Dividing by \(t^2\) gives the generator for the transport time \(T=t^2u\).
+
+\subsection{The approximation used for both measurements}
+Write \(t^2K(t)=\sum_{n\ge 2}t^n a_n\). Only even powers occur, as proved in Appendix~\ref{app:convergence}. We count orders before the division by \(t^2\). The standard generator is
+\begin{equation}\label{eq:standard}
+ H^{(8)}=a_2+t^2a_4+t^4a_6+t^6a_8 .
+\end{equation}
+The recursion in Appendix~\ref{app:convergence} uses the microscopic \(V\) of each configuration throughout. For example, with \(Q=I-JJ^\dagger\) and \(D_Q\) the restriction of \(D\) to \(\operatorname{ran}Q\), the first excursion out of the seed space and its return give \(X_1=-D_Q^{-1}QVJ\) and \(a_2=J^\dagger VX_1\).
+
+We keep the state and detector map fixed across truncation orders. From the second-order expansion in intermediate normalization, \(J^\dagger Y_2=I\), we form an isometry
+\begin{equation}
+ X_2=-D_Q^{-1}QVX_1,\qquad
+ Y_2=J+tX_1+t^2X_2,\qquad F_2=Y_2(Y_2^\dagger Y_2)^{-1/2}.
+\end{equation}
+For each trial \(X_j\) and detector \(O\) of Section~\ref{sec:measurements}, the prescription is
+\begin{align}
+ b(T)&=F_2 e^{-iH^{(8)}T} F_2^\dagger X_j,\qquad
+ r=(I-F_2F_2^\dagger)X_j,\nonumber\\
+ \langle O\rangle_{\rm approx}(T)&=b(T)^\dagger O b(T)+r^\dagger O r .
+ \label{eq:frozen}
+\end{align}
+We retain the weight of the projected input without renormalizing it. The second term freezes the residual contribution at its initial value. This prescription omits interference between the two components even at \(T=0\). Section~\ref{sec:errors} measures the consequences.
+
+\subsection{Convergence and accuracy at finite order}
+\begin{proposition}\label{prop:convergence}
+For each of the two symmetrized finite matrices specified in Appendix~\ref{app:convergence}, the 160 levels of \(A(t)\) issuing from zero remain isolated in \((-1/4,1/4)\) for real \(|t|\le 3/32\). The canonical generator \(K(t)\) extends to an even analytic function at zero. Its Taylor series converges in operator norm for
+\[
+ |t|<125/1793 ,
+\]
+a disk containing \(t_*=1/16\).
+\end{proposition}
+The proof in Appendix~\ref{app:convergence} treats the real interval and the complex disk separately. Its numerical bounds apply to exact dyadic symmetrizations of the stored matrices. They require no exact spin symmetry of those entries. To assess a particular truncation, we also compute \(K(t_*)\) independently of the series. The operator norm of \(H^{(8)}-K\) is \(0.000505\) in the uniform configuration and \(0.000480\) with opposite-edge weakening. Figure~\ref{fig:generator} compares these errors with those in the frequencies relevant to the two measurements.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.85\linewidth]{generator.pdf}
+\caption{Truncation errors at \(t_*=1/16\) in the two configurations. (a) Operator norm of the difference between the order-\(n\) generator \(H^{(n)}\) and \(K\). (b) From the lowest singlet to the four lowest triplets in the band, let \(c\) denote the mean transition frequency and \(\eta_j\) the deviations from it, counting multiplicity. The errors in the mean, \(|\delta c|\), and in the centered frequencies, \(\max_j|\delta\eta_j|\), have different scales (Section~\ref{sec:mechanism}). The curves for the two configurations nearly coincide.}
+\label{fig:generator}
+\end{figure}
+
+\subsection{Why use eighth order?}
+We tested even orders from two through ten against full time traces, changing only the generator in Eq.~\eqref{eq:frozen}. Every tested order identified the most responsive leg in all three windows for both configurations. The more demanding test was to meet all four tolerances simultaneously, including the two for the complex signal. Eighth order was the lowest tested order to do so. We calculated all coefficients from the Hamiltonian without fitting the traces. The two configurations used to select the order are also the ones evaluated in Section~\ref{sec:accuracy}. Appendix~\ref{app:order} gives the comparison by order and the results of the prospective transfer test. The twelfth-order points in Fig.~\ref{fig:generator} concern the generator and its spectrum only.

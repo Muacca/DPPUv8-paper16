@@ -1,0 +1,53 @@
+\FloatBarrier
+\section{Extending the retained space by four states}\label{sec:limits}
+
+\subsection{Intensity on a leg and interference at the receiver}
+The group near \(-124.2\) is weak. At the selected bins defined in Section~\ref{sec:branches} its amplitudes are \(9.35\times10^{-4}\) and \(6.10\times10^{-4}\), compared with \(0.624\) and \(0.541\) for the largest window means of \(|z|\). These scales motivate a frequency-resolved test in addition to the time-domain comparison.
+
+The group was identified in an exploratory analysis of the residual. We use the four lowest \(\mathcal T^{(8)}\) states from the full Hamiltonian, with diagonal transport energies \(\Lambda\). Their weight in \(X_Z\) is \(0.16086\%\) and \(0.16113\%\). For each trial the reference calculation changes from \(\mathrm{Ref}_{160}\) to \(\mathrm{Ref}_{164}\) by replacing \(b\) with \(b+q\), where
+\[
+ b=F e^{-iKT}F^\dagger X_j,\qquad q=Ue^{-i\Lambda T}U^\dagger X_j .
+\]
+Both omit the remaining state. Here \(\Lambda_{aa}=(E_{{\rm T},a}^{(8)}-E_*)/t_*^2\), where the superscript indicates the eight-occupation origin of the lower shell. The cross terms require the same energy origin as \(K\). The quadratic term in \(q\) supplies most of the improvement on the legs. Interference between \(q\) and \(b\) supplies the fast part of the complex signal. In particular, a purely spin-one component cannot by itself distinguish the \(+\) and \(-\) trials.
+
+We also test a hybrid extension of Eq.~\eqref{eq:frozen}. To avoid counting any component twice we use \(G_\perp=\operatorname{polar}[(I-UU^\dagger)F_2]\) in place of \(F_2\), leave \(H^{(8)}\) fixed, and add \(q\) coherently. Both the standard and extended calculations include the static term for their own discarded space. The extra energies and vectors in this test are full-system inputs.
+
+For \(e=z_{\rm model}-z_{\rm full}\), use the \(N_s=76\,800\) samples on \(0\le T<1200\), the periodic Hann window \(h_j=\sin^2(\pi j/N_s)\) and the unnormalized two-sided discrete Fourier transform. The power in a frequency set \(B\) is
+\begin{equation}\label{eq:power}
+ P_B(e)=\frac{\sum_{\omega_k\in B}|\operatorname{FFT}(he)_k|^2}
+                  {N_s\sum_j h_j^2},\qquad \omega_k=2\pi k/1200
+\end{equation}
+with signed bin indices. We require the four time-domain tolerances and a decrease in complex RMS on both grids. We also require at most \(50\%\) of the original residual power above \(|\omega|=12\) and at most \(10\%\) in the previously identified interval \([-124.40,-124.10]\).
+
+\begin{table}[htbp]
+\centering
+\caption{Adding the lower quartet. RMS columns report the percentage \emph{decrease} in late errors. Power columns report the percentage \emph{remaining} over the full time interval. Each denominator is the value before extension in the same row. Bold entries in the last column exceed the \(10\%\) limit on the narrow interval.}
+\label{tab:extension}
+\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{RMS decrease (\%)} & \multicolumn{2}{c}{Power remaining (\%)}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Starting point & Graph & Max. leg & Complex & High range & Near \(-124.2\)\\
+\midrule
+\(\mathrm{Ref}_{160}\) & Uniform & 87.22 & 33.07 & 43.53 & 0.01094\\
+ & Weakened & 86.53 & 20.44 & 34.08 & \(4.12\times10^{-7}\)\\
+Eighth order & Uniform & 88.83 & 0.0624 & 49.85 & \textbf{11.61}\\
+ & Weakened & 90.09 & 0.0116 & 41.00 & \textbf{10.75}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The reference extension passes in both configurations (Table~\ref{tab:extension}). The hybrid improves the leg errors by about \(90\%\), yet it misses the narrow-interval criterion in both cases. Its complex RMS decreases by less than \(0.07\%\). The large leg improvement persists if we include a static term on both sides of the reference comparison (\(89.58\%\) and \(91.74\%\)) or use \(G_\perp\) on both sides of the hybrid comparison (\(86.29\%\) and \(87.52\%\)).
+
+\subsection{Why the hybrid leaves a visible residual}
+Within the main band the errors in the singlet and triplet energies partly cancel in their difference. In the hybrid, the lower energy is fixed at its full value. The entire singlet error, \(+0.0003694\) or \(+0.0003505\), enters the difference with a minus sign. By \(T=1045\) it gives a phase error of \(-0.386\) or \(-0.366\) radians. The magnitudes of the four line coefficients with \(G_\perp\) are also only about \(72\%\) of their reference values. In a subsequent diagnostic, replacing only the frequencies by their reference values reduces the narrow-interval percentages to \(7.81\) and \(7.67\). Replacing only the coefficients gives \(5.29\) and \(4.26\). Both effects matter, and the original comparison remains the one in Table~\ref{tab:extension}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.84\linewidth]{fft.pdf}
+\caption{Residual spectra before and after the reference extension. Periodic Hann amplitudes \(|\operatorname{FFT}(he)_k|/\sum_j h_j\) in two frequency intervals. The left group is suppressed when the lower quartet is included. Near \(-133.5\) the two spectra nearly coincide. Table~\ref{tab:extension} reports integrated power ratios.}
+\label{fig:fft}
+\end{figure}
+
+The largest remaining high-frequency peak now lies near \(-133.5\) (Fig.~\ref{fig:fft}). Its amplitude at the same bin was already nearly as large before extension. To identify both groups independently of any band subtraction, we return to the original complex signal. The next two tests compare complex amplitudes at selected bins and coefficient norms in an interval, each relative to the full signal. Table~\ref{tab:extension} instead measures residual power relative to its value before extension.

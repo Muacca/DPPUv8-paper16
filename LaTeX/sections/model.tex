@@ -1,0 +1,59 @@
+\section{The quaternion gauge--rotor network and its isolated band}\label{sec:model}
+
+\subsection{A cycle with four outer edges}
+The inner cycle of the eight-site graph runs through \(1,3,2,5,1\).
+We call the four outer edges \(01,37,26,45\) the legs.
+We act on site \(0\), monitor all four legs, and resolve a complex amplitude on the opposite leg \(26\) (Fig.~\ref{fig:network}).
+The two routes to that leg allow us to change the propagation while keeping the source and all detectors fixed.
+
+Each site carries the five rotor states retained in Ref.~\cite{paper15}.
+The \(j=0\) state is empty and the four \(j=1/2\) states \(\lvert a i\rangle\) are occupied.
+The index \(a\) carries a global left \(SU(2)\) spin.
+The right index \(i\) transforms locally under the defining doublet \(\mathrm f\) of
+\[
+ Q_8=\{\pm I,\ \pm i\sigma_x,\ \pm i\sigma_y,\ \pm i\sigma_z\}\subset SU(2),
+\]
+where the \(\sigma\)'s are Pauli matrices.
+Each link carries a function on \(Q_8\).
+The Gauss constraint selects the invariant part of the right rotor and incident link indices at every site, including the leaves.
+There are no external charges. We retain the electric representations around the cycle explicitly.
+
+Write \(n_p\) for the occupied-site projector, \(N=\sum_p n_p\), and \(P_{e,\rho}\) for the projector onto link representation \(\rho\).
+With \(\hbar=1\) and unit cost for any nontrivial electric representation, the microscopic Hamiltonian is
+\begin{equation}\label{eq:microscopic}
+ H(t)=H_0+tV,\qquad
+ H_0=-\tfrac34 N+\sum_e(I-P_{e,\mathbf 1}),\qquad
+ V=-\sum_e w_e W_e .
+\end{equation}
+The projected rotor coupling \(W_e\) exchanges an occupied and an empty endpoint or creates or removes a pair.
+At identity link its hopping amplitude is \(1/2\), and the pair created from two vacancies is a product of normalized left and right singlets.
+Appendix~\ref{app:numerics} gives the link matrix elements.
+All terms preserve total left spin. The \emph{uniform} configuration has \(w_e=1\) on every edge.
+For \emph{opposite-edge weakening} we set \(w_{13}=w_{25}=39/40\) during propagation and leave the other weights at unity.
+
+\input{figures/network}
+
+\subsection{Coverings and the energy of a missing pair}
+The central element \(-I\) acts with a minus sign on \(\mathrm f\) and trivially on all four one-dimensional representations.
+Consequently a site is occupied precisely when an odd number of incident links carry \(\mathrm f\).
+Thus \(N\) is even and at least \(N/2\) links cost electric energy.
+A matching of the occupied sites by single \(\mathrm f\) links, with all other links trivial, attains the minimum.
+We call such a matching a shortest covering. Its energy is
+\begin{equation}
+ E_N^{(0)}=(-3/4+1/2)N=-N/4 .
+\end{equation}
+Removing one pair from the fully covered graph costs \(1/2\).
+We follow the isolated band issuing from the six-occupation level \(E_*=-3/2\) as the coupling is turned on.
+
+The calculation uses the invariant space generated from shortest coverings at zero left magnetization (Appendix~\ref{app:numerics}).
+It has dimension \(28\,227\), with \(7\,115\) and \(12\,572\) states of spin zero and one, respectively.
+For \(D=H_0-E_*I\), Fig.~\ref{fig:network} shows three consecutive levels in this space.
+The unique perfect covering at \(D=-1/2\) admits \(\binom84=70\) left-spin words.
+At \(D=0\), eight coverings admit \(\binom63=20\) words each.
+The resulting 160 states divide into \(40,72,40,8\) states of spins \(0,1,2,3\).
+During uninterrupted evolution the main-band parts of the inputs below occupy only the spin-zero and spin-one sectors, of combined dimension 112.
+At \(D=1/2\), 96 shortest four-occupation states coexist with 280 eight-occupation states carrying excess electric energy.
+
+We use \(\mathcal S^{(N)}\) and \(\mathcal T^{(N)}\) for singlets and triplets descended from the indicated shortest coverings.
+For the main and lower shells the superscript gives the occupation of the parent shell at \(t=0\). In the mixed upper shell it denotes predominant overlap with the corresponding shortest seeds, as specified in Section~\ref{sec:families}. Pair fluctuations mix occupations at finite \(t\).
+In particular, the four \(\mathcal T^{(6)}\) modes responsible for routing in Section~\ref{sec:mechanism} and the four lower \(\mathcal T^{(8)}\) modes in Section~\ref{sec:limits} belong to different bands.

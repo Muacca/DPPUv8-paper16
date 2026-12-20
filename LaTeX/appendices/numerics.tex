@@ -1,0 +1,113 @@
+\section{Matrix elements, measurement conventions and numerical checks}\label{app:numerics}
+
+\subsection{Link and vertex conventions}
+We label an edge by its endpoint pair, regardless of its orientation.
+For the link variables we orient every edge from \(\{0,3,5,6\}\) to \(\{1,2,4,7\}\).
+For \(h\in Q_8\), use the electric basis \(\sqrt{\dim\rho}\,\rho(h)_{ij}\) with inner product given by the uniform group average.
+The four characters assign independent signs to \(i\sigma_x\) and \(i\sigma_y\), and all assign \(+1\) to \(-I\).
+The remaining irrep is \(\mathrm f(h)=h\).
+
+Write \(\lvert\varnothing\rangle\) for the empty rotor. Use the index order \(0,1\) with left spins \(\uparrow,\downarrow\), and \(\epsilon_{01}=-\epsilon_{10}=1\), \(\epsilon_{00}=\epsilon_{11}=0\).
+The only nonzero blocks of the projected rotor coordinates are
+\[
+ \langle a i|G_{bj}|\varnothing\rangle
+ =\delta_{ab}\delta_{ij}/\sqrt2,\qquad
+ \langle\varnothing|G_{bj}|a i\rangle
+ =\epsilon_{ba}\epsilon_{ji}/\sqrt2 .
+\]
+At fixed link variable on \(p\to q\), the action on the two rotors is
+\begin{equation}
+ W_{pq}(h)=\sum_{a,i,j}\overline{\mathrm f(h)_{ij}}\,
+             G_{a i}^{\dagger}(p)G_{a j}(q).
+\end{equation}
+We take its electric matrix elements by summing over the eight values of \(h\) with weight \(1/8\).
+At a vertex \(p\) take all orthonormal columns spanning the image of
+\[
+ \frac18\sum_{g\in Q_8}
+   \bigotimes_{e\ {\rm out}}\overline{\rho_e(g)}
+   \ \otimes\!
+   \bigotimes_{e\ {\rm in}}\rho_e(g)
+   \ \otimes R_p(g),
+ \qquad
+ R_p(g)=
+ \begin{cases}
+  \mathrm f(g)&\text{occupied},\\
+  1&\text{empty}.
+ \end{cases}
+\]
+Contracting these tensors retains every invariant multiplicity.
+For example, three incident doublets and an occupied rotor give four invariant tensors.
+The remaining free indices are left-spin words with equal numbers of up and down spins.
+
+\subsection{The invariant computational space}
+The above construction gives \(121\,413\) zero-magnetization basis states before reduction.
+For each pattern of doublet links and each electric energy, group the representation and vertex multiplicities into a right space.
+Every member has the same occupied sites.
+In a nonzero transition between two groups, precisely one link switches between a character and a doublet, since \(\mathrm f\otimes\mathrm f\) contains the four characters once each and \(\mathrm f\) times a character is equivalent to \(\mathrm f\).
+The left operation is spin transport or singlet insertion or removal.
+Thus one nonzero left-spin matrix element suffices to obtain the corresponding right matrix up to a scalar.
+
+Start with the full right spaces of all shortest coverings and zero columns elsewhere.
+Apply the right transition blocks in both directions, projecting the new columns off the span already present at the destination.
+Append left singular vectors with residual singular values above \(10^{-10}\) and iterate until no dimension grows.
+Restore all left words in each retained block.
+We used one BLAS thread during construction because numerical choices of basis in degenerate subspaces can change individual columns.
+Writing \(R\) for the resulting isometry, we check closure by comparing \(HR\) with \(R(R^\dagger HR)\).
+For opposite-edge weakening the largest absolute entry of the difference was \(2.12\times10^{-16}\).
+The resulting \(28\,227\)-dimensional space includes excursions to higher electric energies.
+Throughout, full evolution means propagation in this space without a restriction to the excitation band.
+
+\subsection{Preparation and local contractions}
+The uniform Hamiltonian \(H_{\rm u}\) at \(t_*\) has a singlet ground state \(g\).
+Its energy is \(E_g=-2.031254378721039\).
+In the notation of Section~\ref{sec:generator}, let \(a_{2,N},a_{4,N}\) be the expansion coefficients for shortest coverings at occupation \(N\) in the singlet sector.
+We diagonalize the truncated matrix in each sector and set
+\begin{align}
+ \widehat E_N&=-N/4+t_*^2\lambda_{\min}(a_{2,N}+t_*^2a_{4,N}),\\
+ \omega_c&=\widehat E_6-\widehat E_8=0.49290479307674295 .
+\end{align}
+The pair-removing part of \(W_e\) is \(C_e^-=\sum_{N\ge2}P_{N-2}W_eP_N\).
+For \(\ell=2\) the unnormalized filtered amplitude is
+\begin{equation}\label{eq:preparation}
+ \chi=\exp\!\left[-\tfrac12\bigl(128\ell[H_{\rm u}-(E_g+\omega_c)I]\bigr)^2\right]
+       \frac18\sum_e C_e^-g .
+\end{equation}
+We applied the Gaussian with a Chebyshev polynomial of degree \(11\,286\).
+Then \(\|\chi\|^2=0.0237275261\) and \(\psi=\chi/\|\chi\|\).
+The vacancy component at the sender has probability \(0.41539\) and is unchanged by all four rotations in Eq.~\eqref{eq:source}.
+
+On the accepted states of leg \(26\), in order \(2,6\) even though the link points from \(6\) to \(2\), the contractions are
+\[
+ s_{26}=(x_{\uparrow\downarrow}-x_{\downarrow\uparrow})/\sqrt2,\qquad
+ r_{26,0}=(x_{\uparrow\downarrow}+x_{\downarrow\uparrow})/\sqrt2 .
+\]
+Here each \(x\) is a vector of amplitudes at fixed local spins.
+The detection probability sums the squared norms of \(r_{26,0}\), \(x_{\uparrow\uparrow}\) and \(x_{\downarrow\downarrow}\).
+No additional normalization by the probability of the occupation and link conditions enters either readout.
+To reproduce Eq.~\eqref{eq:fixedaxis}, take the argument of
+\[
+ \frac{1}{513}\sum_{j=0}^{512} z_{\rm u}(T_j')e^{-2.538i T_j'},
+ \qquad T_j'=36+36j/512 ,
+\]
+where \(z_{\rm u}\) uses full uniform evolution.
+
+\subsection{Propagation and precision}
+At \(t_*\) the output interval is \(\Delta u=4\).
+We advance two inputs at a time in double precision on a GPU using a Chebyshev expansion~\cite{talezer}.
+Let \(c\) and \(b\) be the midpoint and half-width of the spectral interval from the row bounds of \(H\).
+For \(B=(H-cI)/b\), the propagator at lag \(v\), up to a common phase, is
+\[
+ J_0(bv)I+2\sum_{m\ge1}(-i)^m J_m(bv)\,\mathrm T_m(B),
+\]
+where \(J_m\) is a Bessel function and \(\mathrm T_m\) a Chebyshev polynomial of the first kind.
+We evaluate 32 successive output times from one recurrence and restart at the last state.
+With \(x=b\max v\) in a block we use a nominal term count \(\lfloor x+19x^{1/3}+48\rfloor\) and check that the final 16 coefficients are below \(10^{-14}\) in magnitude.
+
+For opposite-edge weakening the largest drifts in squared norm and energy were below \(2.87\times10^{-10}\) and \(4.38\times10^{-10}\), respectively.
+A separate CPU calculation used all eigenpairs of the spin-zero and spin-one blocks at \(T=0,921,943.75,1021.21875,1045,1150,1200\).
+It shared the basis and local edge matrices and reconstructed the preparation and the change in couplings.
+The largest discrepancies were below \(1.61\times10^{-8}\) pp for the legs and \(3.10\times10^{-10}\) for \(z\).
+
+A separate expansion of the spectral projector by the resolvent reproduced the contribution \(t_*^6 a_8\) to the transport generator to within \(1.52\times10^{-18}\) per entry.
+Using the 160-dimensional matrix exponential and evaluating the detectors in physical coordinates at \(T=0,941,1045,1150,1200\) gave differences below \(1.82\times10^{-10}\) pp and \(5.50\times10^{-12}\) for the two readouts.
+These comparisons test the numerical implementations at the stated times. The convergence argument is given in Appendix~\ref{app:convergence}.

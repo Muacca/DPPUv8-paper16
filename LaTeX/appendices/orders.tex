@@ -1,0 +1,99 @@
+\section{Order selection and the prospective transfer test}\label{app:order}
+
+How does the error depend on the order of the generator when we hold the preparation and measurement prescription fixed?
+For each configuration we use the same second-order isometry \(F_2\), the same four inputs and the same stationary, incoherently added residual as in Section~\ref{sec:generator}.
+Only the even truncation order of the generator varies.
+Both full signals were available when we selected the lowest order meeting all four accuracy criteria in both configurations.
+No coefficients of the generator were fitted to these signals.
+
+\begin{table}[htbp]
+\centering
+\caption{Errors on the two interleaved grids of Section~\ref{sec:measurements}.
+\(R_y\) is the largest leg RMS error and \(W_y\) the largest absolute window mean error over legs and windows, both in percentage points.
+\(R_z\) is the complex RMS error and \(W_z\) the largest absolute window mean error over both fixed quadratures and all windows.
+The control reuses the uniform sixth-order prediction unchanged against the weakened full signal.}
+\label{tab:orders}
+\small
+\setlength{\tabcolsep}{3.3pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+&\multicolumn{4}{c}{Odd indices (primary)}&\multicolumn{4}{c}{Even indices}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+Order & \(R_y\)&\(W_y\)&\(R_z\)&\(W_z\)&\(R_y\)&\(W_y\)&\(R_z\)&\(W_z\)\\
+Limit & 3 & 3 & 0.10 & 0.10 & 3 & 3 & 0.10 & 0.10\\
+\midrule
+\multicolumn{9}{@{}l}{\emph{Uniform}}\\
+2 & 4.76471 & 4.02820 & 0.55825 & 0.69357 & 4.76470 & 4.02769 & 0.55823 & 0.69360 \\
+4 & 0.61036 & 0.38130 & 0.73846 & 1.21650 & 0.61035 & 0.38129 & 0.73847 & 1.21643 \\
+6 & 0.14779 & 0.19353 & 0.16654 & 0.25292 & 0.14780 & 0.19354 & 0.16654 & 0.25290 \\
+\textbf{8} & 0.13101 & 0.18581 & 0.02546 & 0.04283 & 0.13101 & 0.18580 & 0.02546 & 0.04283 \\
+10 & 0.13054 & 0.18669 & 0.00452 & 0.00695 & 0.13054 & 0.18668 & 0.00452 & 0.00695 \\
+\midrule
+\multicolumn{9}{@{}l}{\emph{Opposite-edge weakening}}\\
+2 & 3.84258 & 7.09072 & 0.50141 & 0.82880 & 3.84230 & 7.08963 & 0.50138 & 0.82872 \\
+4 & 0.52249 & 1.07685 & 0.69804 & 0.80440 & 0.52249 & 1.07667 & 0.69803 & 0.80433 \\
+6 & 0.18538 & 0.25002 & 0.16044 & 0.26284 & 0.18539 & 0.25000 & 0.16043 & 0.26283 \\
+\textbf{8} & 0.15891 & 0.18243 & 0.02396 & 0.03578 & 0.15891 & 0.18243 & 0.02396 & 0.03577 \\
+10 & 0.16186 & 0.18578 & 0.00413 & 0.00618 & 0.16186 & 0.18579 & 0.00413 & 0.00618 \\
+\addlinespace
+Control & 31.69517 & 50.42872 & 0.48064 & 0.45633 & 31.69551 & 50.42258 & 0.48064 & 0.45626\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The odd grid has \(15\,360\) late samples and \(1\,280\) per window. The even grid has \(15\,359\) and \(1\,281\).
+The choice of grid leaves the decisions unchanged.
+All five orders give the correct leading leg in each window.
+The two phase-sensitive tests distinguish the eighth order from the lower orders (Fig.~\ref{fig:orderratios}).
+At tenth order \(R_z\) falls further, but under opposite-edge weakening \(R_y\) increases slightly.
+Even the change from second to fourth order increases \(R_z\) in both configurations.
+Convergence of the generator does not imply monotonic improvement of every observable at a fixed time horizon.
+
+\newpage
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.07cm,y=1.08cm,font=\footnotesize,
+ uni/.style={draw=teal!78!black,thick},
+ opp/.style={draw=orange!83!black,thick,densely dashed}]
+\foreach \dx/\titletext in {0/{(a) Leg errors divided by 3 pp},7.2/{(b) Complex errors divided by 0.10}}{
+ \begin{scope}[shift={(\dx,0)}]
+ \node[anchor=west,font=\small\bfseries] at (-.64,1.60) {\titletext};
+ \foreach \tick/\ticklabel in {-1.30103/0.05,-1/0.1,-.52288/0.3,0/1,.47712/3,1/10}{
+   \draw[black!16] (-.16,\tick) -- (5.16,\tick);
+   \node[anchor=east] at (-.18,\tick) {\ticklabel};
+ }
+ \draw[black!75] (-.16,0)--(5.16,0);
+ \draw[black!55] (-.16,1.24)--(-.16,-1.45)--(5.16,-1.45);
+ \foreach \x/\n in {0/2,1.25/4,2.5/6,3.75/8,5/10}
+   \node[anchor=north] at (\x,-1.45) {\n};
+ \end{scope}
+}
+\draw[uni] plot[mark=*,mark size=1.65pt,mark options={solid}] coordinates {
+  (0.00,0.20092) (1.25,-0.69154) (2.50,-1.19037) (3.75,-1.20806) (5.00,-1.20600)
+};
+\draw[opp] plot[mark=x,mark size=1.65pt,mark options={solid}] coordinates {
+  (0.00,0.37357) (1.25,-0.44497) (2.50,-1.07915) (3.75,-1.21603) (5.00,-1.20812)
+};
+\begin{scope}[shift={(7.2,0)}]
+\draw[uni] plot[mark=*,mark size=1.65pt,mark options={solid}] coordinates {
+  (0.00,0.84109) (1.25,1.08511) (2.50,0.40298) (3.75,-0.36821) (5.00,-1.15830)
+};
+\draw[opp] plot[mark=x,mark size=1.65pt,mark options={solid}] coordinates {
+  (0.00,0.91845) (1.25,0.90547) (2.50,0.41970) (3.75,-0.44637) (5.00,-1.20886)
+};
+\end{scope}
+\draw[uni] (1.35,-2.10)--(2.15,-2.10) node[right,black] {Uniform};
+\draw[opp] (5.42,-2.10)--(6.22,-2.10) node[right,black] {Opposite-edge weakening};
+\end{tikzpicture}
+\caption{Worst error relative to its tolerance versus truncation order, on the primary grid. Each point takes the larger of the RMS and window errors in its panel. The vertical scale is logarithmic. Both curves must lie at or below 1 in each panel.}
+\label{fig:orderratios}
+\end{figure}
+
+\paragraph{What was predicted in advance?}
+For opposite-edge weakening we fixed the sixth-order waveforms and scoring procedure before computing the corresponding full evolution.
+The control in Table~\ref{tab:orders} tests the effect of leaving the uniform prediction unchanged.
+The prospective comparison required improvement over this control for both the pooled leg RMS (equal weights over all legs and late times) and \(R_z\), together with the four absolute tolerances.
+The pooled leg RMS fell from \(23.92888\) to \(0.13216\) pp, and \(R_z\) from \(0.48064\) to \(0.16044\).
+Both leg tolerances were met. Both complex tolerances were missed.
+The prospective test therefore supports transfer of the leg response alone.
+The eighth-order result addresses the separate question of joint accuracy on the two configurations used to choose the order.

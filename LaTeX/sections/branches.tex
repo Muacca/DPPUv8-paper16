@@ -1,0 +1,97 @@
+\FloatBarrier
+\section{Interband frequencies and their weights on three graphs}\label{sec:branches}
+
+\subsection{Two ways to obtain a negative frequency}
+A frequency in the original signal requires both an energy difference and a nonzero matrix element. For a complete set of spin eigenstates \(|j\rangle\), put \(x_{j,\pm}=\langle j|X_\pm\rangle\) and \(O=O_T^\dagger O_S\). Then
+\begin{equation}\label{eq:spectral}
+ z(T)=\sum_{i,j} A_{ij} e^{i(E_i-E_j)T/t^2},\qquad
+ A_{ij}=(x_{i,+}^*x_{j,+}-x_{i,-}^*x_{j,-})\langle i|O|j\rangle .
+\end{equation}
+Only cross terms between spin zero and spin one survive. Both orderings enter the full sum. Since \(O\) is not Hermitian, the coefficients in the two directions need not be complex conjugates.
+
+We examine terms with the global triplet on the bra side, so the microscopic angular frequency is \(\nu=E_{\rm T}-E_{\rm S}\). A triplet below a main-band singlet gives a negative frequency. So does a main-band triplet below an upper singlet. The labels \emph{lower} and \emph{upper} refer to the shell outside the main band. In the first group we take the four lowest \(\mathcal T^{(8)}\) states and the lowest \(\mathcal S^{(6)}\) state. In the second we take the four lowest \(\mathcal T^{(6)}\) states and two \(\mathcal S^{(4)}\) states. These pairs were identified by spectral exploration. We test their contribution to the signal before any subtraction.
+
+\subsection{The microscopic gap and the transport clock}
+We hold the rotated inputs at their \(t_*\) values and change only the coupling during propagation. We use \(t=n/64\) with \(n=2,\ldots,6\) for the lower group and \(n=2,3,4\) for the upper group. At \(t_*\) the selected upper singlets rank 39 and 40 in increasing energy among 88 singlets in the upper shell. We track their span by projection at successive smaller couplings. The minimum singular value between successive spans exceeds \(0.99748\). The minimum eigenvalue of the projection onto shortest four-occupation seeds within the tracked subspace exceeds \(0.962\).
+
+Let \(g_-\) be the energy of the main singlet minus the mean energy of the selected lower triplets, and \(g_+\) the mean energy of the two upper singlets minus that of the main quartet. We count multiplicities in each mean. The positive frequency scales are
+\begin{equation}
+ \Omega_\pm=g_\pm/t^2 .
+\end{equation}
+At every shared coupling \(g_-<1/2<g_+\), and the two gaps approach \(1/2\) from opposite sides as \(t\) decreases. On the uniform graph, \((\Omega_-,\Omega_+)\) changes from \((124.188,133.509)\) at \(1/16\) to \((507.996,517.692)\) at \(1/32\).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.98\linewidth]{scaling.pdf}
+\caption{Frequency and visibility with the preparation held fixed. (a) Microscopic gaps compared with the energy \(1/2\) of a missing pair. (b) Magnitudes in transport units on logarithmic axes. The two configurations nearly overlap. (c) Relative error of the complex amplitude at the bin chosen separately for each group and coupling, in percent. The comparison uses the entire signal in Eq.~\eqref{eq:spectral}.}
+\label{fig:scaling}
+\end{figure}
+
+The divergent scale in Fig.~\ref{fig:scaling}(b) has two ingredients. Removing one pair costs \(1/2\) at zero coupling, while a unit of transport time takes \(1/t^2\) units of microscopic time. The lower branch has the local expansion
+\[
+ \Omega_-=\frac{1}{2t^2}+d_-+O(t^2),\qquad
+ d_-=-4.074\ \text{or}\ -3.986 .
+\]
+The main singlet shifts down more strongly than the lower triplets. The corresponding second-order calculation for the upper states gives \(d_+=5.758\) and \(5.699\) (Appendix~\ref{app:modes}). For the upper group we have numerical agreement with the tracked subspaces at three couplings per configuration.
+
+\subsection{Is the component visible in the original signal?}
+The individual lines can split about their mean, and their superposition determines the maximum in a finite time record. At the two weakest couplings the frequencies of interest also exceed the Nyquist angular frequency \(64\pi\) of the saved traces. We therefore use the continuous Hann integral with \(L=1200\),
+\begin{equation}\label{eq:hann}
+ Z_k=\frac{2}{L}\int_0^L\sin^2(\pi T/L)\,z(T)e^{-2\pi i k T/L}\,\dd T.
+\end{equation}
+Each exponential \(e^{i\omega T}\) contributes the kernel
+\[
+ \mathcal H(x)=e^{i\pi x}\frac{\operatorname{sinc}x}{1-x^2},
+ \qquad x=\frac{\omega L}{2\pi}-k,\qquad
+ \operatorname{sinc}x=\frac{\sin(\pi x)}{\pi x}
+\]
+with continuous limits at \(0,\pm1\). This evaluates the finite-window transform from eigenpairs without resampling.
+
+For each of the four or eight terms, take the floor and ceiling of its bin coordinate \(\omega L/(2\pi)\). Among those integers choose the one maximizing the modulus of the coherent sum \(Z_k^{\rm sel}\) from the selected terms. We fix this bin before evaluating \(Z_k\) with both directions of all \(7\,115\times12\,572\) spin pairs. The relative complex difference \(|Z_k^{\rm sel}-Z_k|/|Z_k|\) is below \(0.00659\%\) over the ten lower cases and reaches at most \(0.02963\%\) to the displayed precision over the six upper cases. Both satisfy a \(10\%\) amplitude tolerance. This check establishes the presence of those components in the continuous signal. Other bins of the discrete spectrum can still be affected by aliasing.
+
+\subsection{From selected lines to a frequency interval}\label{sec:families}
+On the uniform eight-site cycle at \(t_*\), the eight upper terms reduce to three distinct frequencies after degeneracies are combined. In a post hoc comparison with the interval calculation below, these three groups accounted for \(19.91\%\) of the weight in the microscopic interval \(-0.60\le\nu\le-0.40\), or \(45.99\%\) of the upper family defined below. A precise match at a single bin therefore leaves a question about the rest of this interval.
+
+For a graph with \(N_v\) vertices we group the full eigenstates in energy windows of half-width \(0.25\) about \(-N/4\), for \(N=N_v,N_v-2,N_v-4\). We include all pairs in the two families
+\begin{align}
+ \text{lower}\quad &(\mathcal T^{(N_v)},\mathcal S^{(N_v-2)}),\nonumber\\
+ \text{upper}\quad &(\mathcal T^{(N_v-2)},\mathcal S^{(N_v-4)}).
+ \label{eq:families}
+\end{align}
+The upper shell has mixed parentage already at zero coupling. To resolve degeneracies, we sort microscopic singlet energies and group the smallest unused energy with all those within \(10^{-10}\) above it. In each group we compress the projector onto the shortest \(N_v-4\) seeds and require its minimum eigenvalue to exceed \(1/2\). A group with eigenvalues on both sides of the selection rule would leave the classification unresolved. In the three calculations the smallest selected eigenvalue was \(0.8714\) to four decimals and the largest excluded one was below \(5.7\times10^{-6}\). This grouping of energies is separate from the grouping of frequency differences below. For the graphs O6, O8 and C8 described below it retains \(5/15\), \(26/68\) and \(32/88\) upper singlets, respectively.
+
+\subsection{What changes with the graph?}
+Start with the five edges \(01,13,32,37,26\) of the open graph O6. Adding \(15,45\) gives O8. Closing the cycle by \(25\) gives C8, the graph of Section~\ref{sec:model}. Here each graph has uniform coupling \(t_*\) and its own preparation. We average pair removal over its edges and recompute the filter center for the gap between \(N_v\) and \(N_v-2\) at the same width. The probabilities of successful preparation are \(0.037961\), \(0.025441\) and \(0.023728\). We condition on success in each case.
+
+We sort microscopic frequencies and form a group from the least unused value and all values within \(10^{-10}\) above it. Its least value sets membership in the negative interval. We sum the complex coefficients within each group before squaring. For C8 we retain terms of magnitude greater than \(10^{-16}\). Appendix~\ref{app:checks} reports the sensitivity to grouping and threshold. Let \(a\) be the vector of grouped coefficients of the complete signal in the interval and \(\ell,h\) those of the two families on the very same groups. Define
+\begin{equation}\label{eq:weight}
+ W_-=\|a\|_2^2,\quad W_{\rm low}=\|\ell\|_2^2,\quad
+ W_{\rm up}=\|h\|_2^2,\qquad R(m)=\frac{\|a-m\|_2^2}{W_-}.
+\end{equation}
+If \(W\) includes all frequencies, the fractions \(W_-/W\) are \(1.52\times10^{-5}\), \(8.45\times10^{-4}\) and \(1.57\times10^{-5}\). We ask how much of this small part of the signal the two families reproduce, including their signs and phases.
+
+\begin{table}[htbp]
+\centering
+\caption{Residual coefficient norms in \(-0.60\le\nu\le-0.40\). The three percentages give \(100\sqrt{R(m)}\) for the indicated subtraction. The last column compares squared norms of the two families.}
+\label{tab:weights}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Graph & Lower only & Upper only & Both & \(W_{\rm up}/W_{\rm low}\)\\
+\midrule
+O6 & 92.44\% & 38.14\% & 0.0883\% & 5.875\\
+O8 &  7.24\% & 99.74\% & 0.4268\% & 0.00525\\
+C8 & 65.80\% & 75.30\% & 0.1953\% & 0.763\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.96\linewidth]{weights.pdf}
+\caption{Absolute coefficient weights for three uniform networks. The rotation is at \(0\) and the receiver is on \(26\). The lower and upper weights are restricted to the negative interval, while \(W\) includes both signs and all shells. The logarithmic scale exposes the change of the denominator on O8.}
+\label{fig:weights}
+\end{figure}
+
+The joint residual norm is below \(0.43\%\) on all three graphs (Table~\ref{tab:weights}). Only O8 meets a \(10\%\) norm tolerance with the lower family alone. With this grouping the two families have disjoint nonzero support, so \(R(\ell)+R(h)=1+R(\ell+h)\). The comparison of the two sums of weights was known from exploratory work. Subtraction on common groups imposes the additional requirement of matching the complex coefficients.
+
+The change in the normalized weight is easier to interpret alongside Fig.~\ref{fig:weights}. From O6 to O8 the lower weight changes by a factor of \(0.777\), while the interval weight changes by \(0.114\) as the upper contribution becomes small. The total \(W\) falls to \(0.00204\) of its earlier value. Closing the cycle increases the absolute upper weight by a factor of \(532\), but \(W\) increases by a factor of \(345\), so the upper fraction increases by a factor of only \(1.54\). Graph extension changes the branching at the source and the preparation as well as the size. These three examples cannot isolate a size law.

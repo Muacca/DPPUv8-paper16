@@ -1,0 +1,42 @@
+\FloatBarrier
+\section{What limits the eighth-order approximation?}\label{sec:errors}
+
+\subsection{Changing one ingredient at a time}
+Equation~\eqref{eq:frozen} makes three approximations. It truncates the generator, uses a finite-order map for both the source and the detector, and makes a static, incoherent contribution from the remaining state. Starting from the same standard calculation, we replace \(H^{(8)}\) by \(K\), replace \(F_2\) by \(F\), or omit the static term. On changing the map we recompute the residual with that map. In every case we measure the error against the original full evolution.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.95\linewidth]{errors.pdf}
+\caption{Separate changes to Eq.~\eqref{eq:frozen}. Each modified calculation differs from the standard one in a single respect. (a) Maximum leg RMS error in percentage points. (b) RMS distance between the two complex signals. The reference generator \(K\) and map \(F\) come from the full band and serve as diagnostics.}
+\label{fig:errors}
+\end{figure}
+
+How much of the remaining complex error is sensitive to the mean frequency alone? We compute the mean \(c_{\rm ref}\) from the full band and shift all 72 spin-one levels by the same amount in each configuration,
+\begin{equation}\label{eq:shift8}
+ H' = H^{(8)}+(c_{\rm ref}-c_8)P_1^{\rm spin}.
+\end{equation}
+Here \(P_1^{\rm spin}\) projects onto the spin-one sector. This shift preserves every triplet spacing and leaves the leg responses unchanged. The complex RMS error falls to \(0.00677\) on the uniform graph and \(0.00425\) on the weakened graph. This intervention uses full-system energies after the comparison. Table~\ref{tab:accuracy} reports the original predictions. Appendix~\ref{app:checks} gives both grids and the change in mean squared error.
+
+Replacing the entire generator by \(K\) reduces the complex RMS error from \(0.02546\) to \(0.00162\) in the uniform configuration and from \(0.02396\) to \(0.00122\) in the weakened one. The other changes have little effect on this error (Fig.~\ref{fig:errors}). The phase sensitivity found in Section~\ref{sec:mechanism} thus persists in a comparison using the entire band.
+
+The leg measurement gives a different ordering. With the reference generator alone, the maximum leg RMS errors are \(0.131\) and \(0.161\) pp, a slight increase in the second case. Using the reference map alone reduces the two errors to \(0.106\) and \(0.125\) pp. Simply omitting the static term gives \(0.104\) and \(0.086\) pp. Each comparison measures the net effect of a change in a quadratic observable. The three differences need not add to the result of changing all three ingredients together.
+
+\subsection{Effect of increasing the order}
+Increasing the generator order to ten at fixed \(F_2\) and with the same static prescription reduces the two complex RMS errors to \(0.00452\) and \(0.00413\). In contrast, the maximum leg RMS error with opposite-edge weakening increases from \(0.1589\) to \(0.1619\) pp. Eighth order meets the tolerances for both readouts. An experiment requiring a more accurate phase could justify a higher order even if the leg errors were already acceptable.
+
+To examine the frequency error itself, we diagonalized the band generators at \(t=n/64\) for \(n=2,\ldots,6\) in both configurations. In the sequence of even orders from two to twelve, the signed error in \(c\) changed sign and decreased in magnitude in all 50 comparisons between successive truncations. This alternation is indexed by expansion order. It carries no time frequency. The numerical pattern is specific to these levels and couplings, and the two largest couplings exceed the radius guaranteed in Proposition~\ref{prop:convergence}. We did not assess twelfth-order time traces.
+
+\subsection{Which part of the residual changes the leg error?}
+The static term is small in absolute size, yet removing it improves the leg scores. To locate its contribution, consider the four lowest triplets in the shell \emph{below} the main band. Denote their orthonormal eigenvectors by the columns of \(U\). For a band map \(L\) and trial \(X_j\) split the discarded state as
+\begin{equation}
+ P_\perp=I-LL^\dagger,\qquad
+ q_0=\Pi_{\operatorname{ran}(P_\perp U)}P_\perp X_j,\qquad
+ r'=P_\perp X_j-q_0 .
+\end{equation}
+Here \(\Pi_{\operatorname{ran}}\) denotes the orthogonal projector onto the specified range. Projecting out \(L\) first matters because the approximate \(F_2\) overlaps the lower states. For \(L=F\) one simply has \(q_0=UU^\dagger X_j\).
+
+Adding the initial detector values of \(q_0\) alone to the evolving eighth-order term gives errors of \(0.129\) and \(0.157\) pp. These nearly recover the errors obtained with the entire static term. Across both configurations, four generators and five maps, all 40 combinations give an increase in the maximum leg RMS error on adding \(q_0\) alone and a small decrease on adding \(r'\) alone, on both grids. The static expectation of the complete residual also contains \(q_0^\dagger D_e r'\) and its conjugate.
+
+The direction of the effect has a simple explanation. In the exact lower quartet the contribution of its own intensity to \(y_{01}\) is about \(0.161\) pp initially. Evolving that quartet reduces its late mean to \(0.061\) and \(0.027\) pp, respectively. The static term keeps an excess on the starting leg throughout the observation period.
+
+There is also a spectral reason to propagate these states. All differences of eigenvalues in the exact main band are bounded by its width, \(11.606\) or \(11.528\) in transport units. Yet the residual of the complex signal contains a group near \(\omega=-124.2\), close to the unperturbed shell difference \(-1/(2t_*^2)=-128\). A calculation with only in-band differences cannot generate such a line. We next test whether the same lower quartet can account for both observations.

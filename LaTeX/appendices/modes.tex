@@ -1,0 +1,80 @@
+\section{Four modes, a midpoint pulse and interband gaps}\label{app:modes}
+
+\subsection{Leg coordinates and the beat identity}
+Choose the prepared singlet \(\psi\) real and form the four local vectors
+\[
+ X_{\rm loc}=(\Sigma_0^z\psi,\Sigma_7^z\psi,\Sigma_6^z\psi,\Sigma_4^z\psi).
+\]
+The sites are the leaves in the order of Eq.~\eqref{eq:four}. If \(P_4\) is the projector onto the lowest four spin-one eigenstates of \(H^{(8)}\), set
+\[
+ Y=P_4 F_2^\dagger X_{\rm loc},\qquad B=Y(Y^\dagger Y)^{-1/2}.
+\]
+The least singular value of \(Y\) exceeds \(0.1\) in both cases. Using the projector avoids choosing individual vectors in the degenerate pair. The first row of \(B^\dagger H^{(8)}B\) gives \((d,a,\kappa,b)\). Reconstructing the other rows by the permutations in Eq.~\eqref{eq:four} reproduces every entry to within \(10^{-13}\). This is a numerical identification in the specified leg basis.
+
+The two neighbor permutations commute and square to the identity. The four simultaneous sign pairs \((s,r)\in\{1,-1\}^2\) give eigenvalues \(d+sa+rb+sr\kappa\). A unit vector on the first leg has equal squared overlap with all four sign pairs. Dropping the common phase \(e^{-idT}\), the amplitudes at the two ends are
+\[
+ u_{01,26}(T)=\tfrac12\left[e^{-i\kappa T}\cos((a+b)T)
+                  \ \mathbin{\pm}\ e^{i\kappa T}\cos((a-b)T)\right] ,
+\]
+with the upper sign at \(01\). Subtracting the squared moduli gives Eq.~\eqref{eq:beats}. Direct four-state evolution and the identity agree within \(10^{-10}\) on the sampled grid. The identity compares only the two ends. Computing all four ideal window means from the displayed coefficients gives the smallest lead in the first weakened window, with \(0.596\) on \(26\) and \(0.333\) on \(37\). These are unit-normalized weights.
+
+\subsection{Midpoint reversal}
+In the four-leg basis \(P_{\rm leg}=\diag(1,-1,1,-1)\) anticommutes with each neighbor permutation and commutes with their product. Thus
+\[
+ e^{-iH_{\rm leg}T/2}P_{\rm leg}e^{-iH_{\rm leg}T/2}
+ =P_{\rm leg}e^{-i(dI+\kappa A_{\rm leg}B_{\rm leg})T}.
+\]
+Acting on the first leg gives \(p_{26}^{\rm leg}=\sin^2(\kappa T)\). This observation alone cannot fix the sign of \(\kappa\).
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[thick,-{Latex}] (0,0)--(12,0);
+\foreach \x/\t in {0/0,5.7/575,11.4/1150}{
+ \draw[thick] (\x,-.11)--(\x,.11);
+ \node[below] at (\x,-.1) {\(T=\t\)};}
+\node[above] at (0,.12) {\(A\) or \(Z\)};
+\node[above] at (5.7,.12) {\(I\) or \((I-2D_{37})(I-2D_{45})\)};
+\node[above] at (11.4,.12) {Read all legs};
+\end{tikzpicture}
+\end{center}
+
+The physical pulse multiplies amplitudes by \(-1\) for each detected triplet on \(37\) or \(45\). These projectors commute. We compare each pulsed response with the unpulsed response at the same final time. In the full calculation \(y_{26}\) goes from \(1.012\) to \(54.002\) pp and \(y_{01}\) from \(56.106\) to \(4.195\) pp. In the pulsed \(Z\) trial the probability of at least two simultaneous detections is \(0.09236\%\), and that of no detections is about \(41.66\%\). The leg data do not define a normalized probability of state transfer.
+
+For this separate test a sixth-order calculation preceded the full comparison. It used \(F_2\), propagated the band for one half-interval and carried the remainder as a separate static component. Either the pulse or the identity acted on each component in physical coordinates. Each was projected and split again for the second interval. We added the final probabilities of the resulting components incoherently. The maximum absolute error in the four changes was \(0.2012\) pp, within the \(5\) pp tolerance. The eighth-order pulse protocol has not been tested.
+
+\subsection{A sign control and a sector shift}
+For uniform couplings the central degeneracy allows a three-frequency diagnostic. We used
+\begin{equation}\label{eq:three-lines}
+ z_{\rm line}(T)=A_0 e^{icT}
+  \big[2e^{i\kappa T}\cos(2jT)-2e^{-i\kappa T}\big].
+\end{equation}
+Here \(c=2.5334651091,\ j=0.0150263293,\ |\kappa|=0.0014624927\) come from the full spectrum. The ideal three coefficients are proportional to \((1,-2,1)\) in outer, central, outer order. With positive \(\kappa\) a complex least-squares calibration on 3\,073 samples in \(36\le T\le144\) gave \(A_0=0.000205273-0.160597535i\). Keeping \(A_0,c,j\) fixed, reversing \(\kappa\) conjugates the bracket and preserves the modulus. The phase test in Appendix~\ref{app:controls} depends on this calibration and on the endpoint convention. It does not identify a unique microscopic path.
+
+In Eq.~\eqref{eq:shift} the change of the spin-one energy multiplies spin-one \emph{bra} terms by \(p=\exp[i(c_8-c_6)T]\) and spin-one \emph{ket} terms by \(p^*\). If \(a'\) and \(b'\) denote the two cross terms and \(r\) the unchanged contribution, then
+\[
+ z_6=a'+b'+r,\qquad z_{\rm shift}=p a'+p^* b'+r .
+\]
+This explains how the modulus can change even though every triplet spacing stays fixed. Reconstruction by this formula agrees with direct propagation within \(4.55\times10^{-12}\). The maximum change in modulus is \(0.002492\) and \(0.002297\), respectively.
+
+\subsection{Second-order shifts of the neighboring shells}
+Here we use the rotor Hamiltonian of Eq.~\eqref{eq:microscopic} with its exact shell energies and spin symmetry. The convention of exact dyadic entries in Appendix~\ref{app:convergence} is specific to the finite-matrix certificate. For the spin-resolved argument define
+\[
+ \mathcal A=\{0,3,5,6\},\qquad N_{\mathcal A}=\sum_{p\in\mathcal A}n_p,\qquad
+ \Gamma_s=(-1)^{N_{\mathcal A}+1}.
+\]
+Every edge has one endpoint in \(\mathcal A\). Each nonzero hopping, pair creation or pair removal matrix element flips the occupation at that endpoint. Thus \(\Gamma_s V\Gamma_s=-V\). Both \(D\) and total spin squared preserve \(N_{\mathcal A}\), as does the reduction in Appendix~\ref{app:numerics}. This physical signing can differ from the signing in Eq.~\eqref{eq:parity} on components disjoint from the main seeds.
+
+Let \(J_\lambda\) embed the whole eigenspace of \(D\) at \(\lambda=0,-1/2\) isometrically and let \(Q_\lambda=I-J_\lambda J_\lambda^\dagger\). A shortest covering has \(N_{\mathcal A}=N/2\), so \(\Gamma_s J_\lambda=\eta_\lambda J_\lambda\) with \(\eta_0=+1\) and \(\eta_{-1/2}=-1\). On a small circle about either isolated energy, the resolvent has a uniformly convergent Neumann series for sufficiently small \(|t|\). Its spectral projector and the canonical map defined as in Eq.~\eqref{eq:canonical} satisfy, for real \(t\) near zero,
+\[
+ \Pi_\lambda(-t)=\Gamma_s\Pi_\lambda(t)\Gamma_s,\qquad
+ F_\lambda(-t)=\eta_\lambda\Gamma_s F_\lambda(t).
+\]
+The compressed Hamiltonian is therefore even in each spin sector. Its first excursion is \(t\,Q_\lambda(\lambda-D)^{-1}Q_\lambda VJ_\lambda\), with the inverse on the complement. Returning to the shell gives
+\[
+ F_\lambda^\dagger(D+tV)F_\lambda
+  =\lambda I+t^2 B_\lambda+O(t^4),\qquad
+ B_\lambda=J_\lambda^\dagger VQ_\lambda(\lambda-D)^{-1}Q_\lambda VJ_\lambda .
+\]
+The operator remainder bounds the changes of the ordered eigenvalues in each spin block, including degeneracies. Subtracting the mean of the four lowest spin-one eigenvalues of \(B_{-1/2}\) from the lowest singlet eigenvalue of \(B_0\) gives \(d_-=-4.07357,-3.98621\). Hence \(g_-=\tfrac12+d_-t^2+O(t^4)\). This local argument assigns no common convergence radius to the different shells.
+
+For the upper comparison we evaluate the second-order matrix on all 88 singlets in the shell at \(+1/2\), retaining the excess-flux seeds in the calculation. The mean of ranks 39 and 40 minus the mean of the lowest four spin-one levels of \(B_0\) gives \(d_+=5.75811,5.69888\). The gap to the other upper eigenvalues of the second-order matrix exceeds \(0.2385\). The least squared singular value of the overlap with the tracked upper subspace is at least \(0.96205\) over the six comparisons. On the uniform graph \((g_+-1/2)/t^2\) takes the values \(5.50916,5.61309,5.69194\) as \(64t\) decreases from four to two. This comparison provides numerical support for the assignment at the sampled couplings. It gives no uniform remainder bound for the upper branch.

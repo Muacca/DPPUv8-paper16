@@ -1,0 +1,113 @@
+\section{Convergence of the canonical expansion}\label{app:convergence}
+
+Proposition~\ref{prop:convergence} concerns two fixed matrices. We describe the finite arithmetic checks first, then prove the real and complex statements. In the complex disk we need control of both the band projector and its overlap with the seed space. The second step allows us to take the inverse square root in Eq.~\eqref{eq:canonical}.
+
+\subsection{Finite matrices and integer inequalities}
+Interpret each stored binary number in the supplied matrices as an exact dyadic rational. Let \(U\) denote the uniform transition matrix, with the signed change in the two edges added for opposite-edge weakening. In this appendix we take
+\[
+ V=\tfrac12(U+U^{\mathsf T}),\qquad A(s)=D+sV,\qquad s\in\mathbb C .
+\]
+The \(160\) columns of \(J\) are the unit vectors at precisely the zero entries of the diagonal \(D\). All remaining diagonal entries \(D_i\) have \(|D_i|\ge 1/2\). Set \(r=1/4\). At zero coupling, 70 entries lie below \(-r\) and 230 lie below \(r\).
+
+The undirected graph of nonzero entries of \(V\) has \(171\,802\) edges in each configuration and no loops. Assign opposite signs to neighbors, starting each component that meets a seed at a positive seed. For the other components start at the first vertex in matrix order with positive sign. Checking every edge and every seed gives \(11\,680\) positive and \(16\,547\) negative vertices, with no sign conflict. This signing is used only for the full 160-column band. No constraint on signs across spin matrix elements enters the construction. The diagonal sign matrix \(\Gamma\) satisfies
+\begin{equation}\label{eq:parity}
+ \Gamma J=J,\qquad \Gamma D\Gamma=D,\qquad
+ \Gamma V\Gamma=-V,\qquad J^{\mathsf T}VJ=0 .
+\end{equation}
+
+Write \(C_{ij}=|V_{ij}|\). The complex circle and the two real endpoints require different row bounds. For the circle take
+\[
+ d_i^\circ=\big||D_i|-r\big|,\qquad C^\circ=C .
+\]
+For \(b=-r,r\) retain only transitions on the same side of \(b\),
+\[
+ d_i^b=|D_i-b|,\qquad
+ C^b_{ij}= C_{ij}\,\mathbf 1_{\{(D_i-b)(D_j-b)>0\}} .
+\]
+For each configuration and each \(\alpha\in\{\circ,-r,r\}\) the certificate supplies a vector of positive integers \(w^\alpha\), each entry at most \(2^{25}\). Define
+\begin{equation}\label{eq:weightedrows}
+ L_\alpha=\max_i\frac{\sum_j C^\alpha_{ij} w^\alpha_j}{d_i^\alpha w^\alpha_i}.
+\end{equation}
+The following numbers are strict upper bounds.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Configuration & \(L_\circ\) & \(L_{-r}\) & \(L_r\)\\
+\midrule
+Uniform & 14.343339 & 7.107002 & 7.852089\\
+Opposite-edge weakening & 14.323352 & 7.089213 & 7.816157\\
+\bottomrule
+\end{tabular}
+\end{center}
+To reproduce the check, multiply all entries by \(h=2^{69}\). This scale makes the symmetrized entries integers. Perform the signed additions and the average of the two orientations before taking absolute values. For each displayed bound \(m/10^6\), the accompanying verifier tests
+\begin{equation}
+ 10^6\sum_j (h C^\alpha_{ij}) w^\alpha_j
+ < m (h d_i^\alpha) w^\alpha_i
+\end{equation}
+on all \(28\,227\) rows using integer arithmetic. These inequalities give \(L_\circ<1793/125\) and \(L_{\pm r}<32/3\). Only the inequalities enter the proof, so the method of finding the weights is immaterial.
+
+\subsection{Separation on the real axis}
+Fix \(b=\pm r\) and real \(|s|\le 3/32\). Compress \(A(s)-bI\) to the coordinates with \(D_i<b\), and separately to those with \(D_i>b\). In each compression, conjugation by the diagonal weights, in the order \(W^{-1}(A(s)-bI)W\) with \(W=\diag(w^b_i)\) restricted to that block, gives off-diagonal absolute row sum at most
+\[
+ |s| L_b d_i^b < |D_i-b| .
+\]
+The Gershgorin disks of the first compression lie in the open left half-plane and those of the second in the open right half-plane. The original compressions are Hermitian, hence respectively negative and positive definite. Their coordinate spaces have complementary dimensions. By the variational principle these dimensions give lower bounds on the negative and positive eigenvalue counts of the full matrix. The bounds exhaust its dimension even with the cross terms restored. Thus no eigenvalue equals \(b\) and the number below \(b\) is unchanged. Subtracting the two counts gives \(230-70=160\) levels in the interval.
+
+\subsection{Analyticity of the projector and the canonical coordinates}
+Let \(|s|<125/1793\) and \(q=(1793/125)|s|<1\). At each \(|\zeta|=r\) choose a diagonal square root \(R=(\zeta I-D)^{-1/2}\), using the same root on all seed coordinates. The choice is pointwise and need not be continuous around the circle. Put \(B=sRVR\) and \(d=\diag(d_i^\circ)\). The reverse triangle inequality gives the entrywise bound
+\[
+ |B|\ \le\ |s|d^{-1/2} C d^{-1/2}.
+\]
+Applying the right side to the vector of absolute values of any input bounds the Euclidean norm of its image under \(B\). The real symmetric matrix \(d^{-1/2} C d^{-1/2}\) has operator norm equal to its spectral radius. It is similar to \(d^{-1} C\), whose spectral radius is bounded by \(L_\circ\) by diagonal scaling with \(w^\circ\) in Eq.~\eqref{eq:weightedrows}. Hence \(\|B\|_2\le q\). With \(Z=(I-B)^{-1}\), the resolvent is \(RZR\), and
+\begin{equation}
+ \Pi(s)=\frac{1}{2\pi i}\oint_{|\zeta|=r}(\zeta I-A(s))^{-1}\,\dd\zeta
+\end{equation}
+is holomorphic in \(s\). Its rank is locally constant and equals 160 throughout the disk.
+
+To control \(G(s)=J^{\mathsf T}\Pi(s)J\), use \(RJ=\zeta^{-1/2}J\) to write
+\begin{equation}
+ \zeta J^{\mathsf T}(\zeta I-A(s))^{-1}J=J^{\mathsf T}ZJ .
+\end{equation}
+For the Hermitian part \(\operatorname{Re}Z=(Z+Z^\dagger)/2\), the identity \(BZ=Z-I\) yields
+\begin{align}
+ 2\operatorname{Re}Z
+ &= I+Z^\dagger(I-B^\dagger B)Z \nonumber\\
+ &\succeq I+(1-q^2)Z^\dagger Z
+ \succeq \frac{2}{1+q} I ,
+\end{align}
+since \(\|Z^{-1}\|_2\le 1+q\). Averaging the compressed resolvent multiplied by \(\zeta=r e^{i\theta}\) over \(0\le\theta\le 2\pi\) gives \(G(s)\). Consequently
+\[
+ \operatorname{Re}G(s)\succeq (1+q)^{-1}I .
+\]
+At \(s=t_*\) the lower bound is \(2000/3793\). Throughout the disk the spectrum of \(G(s)\) lies in the open right half-plane. The principal inverse square root is therefore holomorphic, as follows by applying the contour formula for \(z^{-1/2}\) locally around that spectrum.
+
+For real \(s\) the projector is orthogonal and commutes with \(A(s)\). Equation~\eqref{eq:canonical} consequently has the continuation
+\begin{equation}\label{eq:holomorphic}
+ s^2 K(s)=G(s)^{-1/2}J^{\mathsf T} A(s)\Pi(s)J G(s)^{-1/2}.
+\end{equation}
+This expression uses no complex conjugation of an \(s\)-dependent matrix. The constant and linear terms vanish because \(J^{\mathsf T}D=0\), \(\Pi(0)J=J\) and \(J^{\mathsf T}VJ=0\). The singularity of \(K\) at zero is removable. Equation~\eqref{eq:parity} gives \(\Pi(-s)=\Gamma\Pi(s)\Gamma\) and then \(K(-s)=K(s)\). Holomorphy in finite dimension gives operator-norm convergence throughout the disk. This proves Proposition~\ref{prop:convergence}.
+
+\subsection{Computing the coefficients and checking the reference}
+For real \(t\) near zero let
+\[
+ Y=\Pi JG^{-1},\quad J^\dagger Y=I,\quad
+ S=(Y^\dagger Y)^{1/2}=G^{-1/2},\quad M=J^\dagger A(t)Y .
+\]
+The range of \(Y\) is invariant, so \(A(t)Y=YM\). Since \(F=YS^{-1}\), the canonical matrix satisfies \((t^2K)S=SM\). Write \(X_n,S_n,M_n\) for the coefficients of \(t^n\) in \(Y,S,M\), respectively. We have \(X_0=J,\ S_0=I,\ M_0=0\) and \(J^\dagger X_n=0\) for \(n\ge 1\). Projecting the invariant-space equation onto the two coordinate spaces gives, for \(n\ge 1\),
+\begin{align}
+ M_n&=J^\dagger V X_{n-1},\\
+ X_n&=-D_Q^{-1}Q\left(VX_{n-1}-\sum_{j=1}^{n-1}X_{n-j}M_j\right).
+\end{align}
+Matching powers in \(S^2=Y^\dagger Y\) and \((t^2K)S=SM\) then yields
+\begin{align}
+ 2S_n&=\sum_{j=0}^{n}X_j^\dagger X_{n-j}-\sum_{j=1}^{n-1}S_jS_{n-j},\\
+ a_n&=M_n+\sum_{j=1}^{n-1}(S_j M_{n-j}-a_{n-j}S_j).
+\end{align}
+Here \(a_1=0\). Evenness eliminates all odd \(a_n\), although the map \(F\) itself can have odd terms. In particular \(K(t)-H^{(8)}=O(t^8)\) near zero.
+
+For a numerical reference at \(t_*\) we solved the invariant-space equation directly. Starting with \(Y=J\), we updated \(M=t_*J^\dagger VY\) and replaced \(QY\) by \(-D_Q^{-1}Q(t_*VY-YM)\), keeping \(J^\dagger Y=I\). In both configurations the largest entrywise update fell below \(2\times10^{-15}\) in 33 iterations. The smallest eigenvalues of \(G\) were \(0.849980\) and \(0.850175\), respectively. After orthonormalization the largest entry of the residual \(A(t_*)F/t_*^2-FK\) in absolute value was below \(1.96\times10^{-13}\). Using the band projector from independent sparse eigenpairs resolved by total spin gave \(K\) within \(3.50\times10^{-13}\) entrywise.
+
+\subsection{Scope of the bound}
+For comparison, the general sufficient radius in Ref.~\cite[Lemma~3.4]{bravyi} for a zero-width interval with gap \(1/2\) is \(1/(32\|V\|_2)\). This quantity is below \(0.04465\) since an entry of \(V\) exceeds \(0.70\) in magnitude. The weighted estimate certifies convergence at \(1/16\) while leaving the actual radius undetermined. Both \(5/64\) and \(3/32\) lie outside the certified disk even though the band remains isolated there on the real axis.
+
+In floating-point calculations the largest entry of \(U-U^{\mathsf T}\) in absolute value was below \(3.34\times10^{-16}\). We computed the numerical coefficients with the stored entries and symmetrized the resulting matrices at each order. The proof applies to the exact symmetrization defined above. Roundoff can split equal shell energies or break commutation with total spin squared at the level of the stored entries. The spin-resolved argument in Appendix~\ref{app:modes} therefore uses the symmetry of Eq.~\eqref{eq:microscopic} directly. It gives no rounding bound relative to the original rotor matrix elements or for the numerical outputs. It also leaves open the complex branches of individual eigenvalues and the rate or monotonicity of error reduction. With the map \(F_2\) and the frozen residual held fixed, convergence of the generator alone does not imply convergence of the measured signals to the full evolution.

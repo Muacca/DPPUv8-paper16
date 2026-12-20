@@ -1,0 +1,76 @@
+\section{Preparation, two readouts and accuracy criteria}\label{sec:measurements}
+
+\subsection{A common initial state}
+We use coupling \(t_*=1/16\) and report transport time \(T=t^2 u\), where \(u\) is microscopic time.
+This choice resolves motion that first appears at second order in \(t\).
+Starting from the uniform ground singlet, we coherently average pair removal over all eight edges.
+We center a Gaussian amplitude filter on the fourth-order estimate of the gap between the lowest singlets of the six- and eight-occupation bands.
+The filter has finite width (parameter 2 in Appendix~\ref{app:numerics}).
+The joint success probability is \(2.373\%\). All subsequent measurements condition on this preparation.
+
+The normalized state \(\psi\) lies almost entirely in the lowest singlet of the main band.
+At site \(0\), let \(\Sigma_0^z\) act by the left Pauli matrix on an occupied site and by zero on a vacancy.
+In separate trials we prepare
+\begin{equation}\label{eq:source}
+ X_j=\exp(-i\theta_j\Sigma_0^z/2)\psi,\qquad
+ (\theta_A,\theta_Z,\theta_+,\theta_-)=(0,\pi,\pi/2,-\pi/2).
+\end{equation}
+The bare occupation probabilities for \(N=6,4,8\) are respectively \(89.26\%,8.21\%,2.28\%\) for all four inputs.
+These probabilities describe the components of a dressed state.
+For example, the weight outside the uniform main band after rotation is just \(1.24\%\) for \(X_Z\) and \(0.184\%\) for each of \(X_\pm\).
+For opposite-edge weakening we change the two edge couplings immediately \emph{after} the rotation.
+The main comparison uses uninterrupted evolution \(X_j(u)=e^{-iuH(t_*)}X_j\).
+The intervening pulse in Section~\ref{sec:mechanism} serves as a separate test.
+
+\subsection{Which leg responds, and with what phase?}
+On a leg \(e=pq\) we require both endpoints to be occupied, the link to carry \(\mathrm f\), and the two left spins to form a triplet.
+With \(L_{pq}\) the swap of these spins, define
+\begin{equation}\label{eq:leg}
+ D_e=n_p n_q P_{e,\mathrm f}\frac{I+L_{pq}}2,\qquad
+ p_{j,e}=\langle X_j(u),D_e X_j(u)\rangle,\qquad
+ y_e=100(p_{Z,e}-p_{A,e}).
+\end{equation}
+The response \(y_e\) is in percentage points (pp). Several legs can register in the same trial. We normalize once, on successful preparation. The endpoint and link conditions are part of the detection event, with no further normalization.
+
+For the phase measurement we fix the endpoint order \(2,6\) and impose the same occupation and link conditions.
+Let \(O_S\) and \(O_T\) contract the local spins with the singlet and the zero-magnetization triplet, respectively.
+Their outputs \(s_{26}\) and \(r_{26,0}\) have identical spectator indices.
+Writing \(\Delta_{+,-}\) for the value in the \(+\) trial minus that in the \(-\) trial, we measure
+\begin{equation}\label{eq:receiver}
+ z=\Delta_{+,-}\sum_{\rm env}s_{26}r_{26,0}^{*}
+   =\Delta_{+,-}\langle O_T^\dagger O_S\rangle .
+\end{equation}
+The two quadratures can be measured in separate trials using \((O+O^\dagger)/2\) and \((O-O^\dagger)/(2i)\), where \(O=O_T^\dagger O_S\).
+The contractions are local. For the global spin sectors a triplet on the bra side and a singlet on the ket side give \(e^{i(E_{\rm T}-E_{\rm S})u}\). The reverse ordering has opposite frequency. We assume no conjugacy relation between their coefficients.
+
+\subsection{Interference at equal occupation probabilities}
+The two quarter turns give \(X_\pm=\alpha\mp i\beta\), with
+\[
+ \alpha=(I-n_0+n_0/\sqrt2)\psi,\qquad \beta=\Sigma_0^z\psi/\sqrt2 .
+\]
+The scalar term \(\alpha\) has spin zero, and the vector operator acting on the singlet gives a spin-one state \(\beta\).
+The rotor Hamiltonian of Eq.~\eqref{eq:microscopic} preserves these sectors exactly in both configurations. This symmetry underlies the following identity. The finite-matrix certificate in Appendix~\ref{app:convergence} treats stored numerical entries separately.
+Since each occupation projector \(P_N\) commutes with total spin squared,
+\(\langle\alpha(u),P_N\beta(u)\rangle=0\) at every time.
+Thus \(p_N^{(+)}(u)=p_N^{(-)}(u)\) even as the probabilities evolve.
+The operator \(O_T^\dagger O_S\) also preserves occupation, but connects the two spin sectors.
+The difference in Eq.~\eqref{eq:receiver} isolates their interference.
+
+\subsection{Common phase reference and error measures}
+We resolve \(z e^{-i\phi(T)}\) into parallel and perpendicular components using
+\begin{equation}\label{eq:fixedaxis}
+ \phi(T)=2.538T+1.2535605874100928 .
+\end{equation}
+We fixed the demodulation frequency \(2.538\) in advance. Only the offset comes from 513 early samples of the uniform signal on \(36\le T\le72\) (Appendix~\ref{app:numerics}).
+We keep this axis fixed across configurations and approximations.
+The window means of the two components depend on the axis. A common rotation leaves the complex root-mean-square (RMS) error unchanged. The physical mean frequency in Section~\ref{sec:mechanism} is determined separately from the spectrum.
+
+We sample \(T_k=k/64\) from 0 through 1200.
+Primary scores use the 15\,360 odd-indexed samples in \(720<T<1200\).
+The three windows \([921,961]\), \([1025,1065]\) and \([1130,1170]\) each contain 1\,280 such samples.
+We also check the even indices.
+For each leg we require a late-time RMS error of at most 3 pp and an absolute mean error of at most 3 pp in each window.
+For \(z\) the limits are 0.10 for the late-time complex RMS error and 0.10 for the absolute mean error of each rotated component in each window.
+In each mean we average the signed difference from full evolution before taking its magnitude.
+The tolerances reflect the scale of the leg interchange (about 50 pp) and the complex RMS error of a preliminary three-line estimate (about 0.06).
+They impose no bound on individual samples.

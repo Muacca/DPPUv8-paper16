@@ -1,0 +1,83 @@
+\section{Numerical checks and reproducibility}\label{app:checks}
+
+\subsection{Preparation and time samples}
+Section~\ref{sec:measurements} and Appendix~\ref{app:numerics} give the microscopic conventions. In particular, the amplitude filter is applied before normalization. Its center is calculated for the uniform graph. A run with weakened edges reuses all four prepared input columns from that graph. The phase offset is the argument of the mean after demodulation of the full uniform complex signal at angular frequency \(2.538\) over \(513\) samples spaced by \(36/512\). Some of those samples lie halfway between points of the \(1/64\) grid. We use the independently evaluated offset \(1.2535605874100928\) in the scoring code. Inferring it again from the coarser grid would change the reference.
+
+The full traces contain 76\,801 samples including both endpoints. The late interval is open at both ends. The odd and even grids have 15\,360 and 15\,359 late samples, respectively, and 1\,280 and 1\,281 in each closed window. For the pooled error we average the four \emph{squared} leg RMS errors and take the square root. For the phase contribution we sum the second term of the decomposition in Eq.~\eqref{eq:phasemse} over the late samples and divide by the sum of squared complex errors. This weighting suppresses sensitivity to the argument at low amplitude without excluding any times.
+
+\paragraph{Simultaneous detections in the pulse test.}
+For the commuting projectors \(D_e\), the coefficient of \(x^m\) in
+\[
+ \prod_e (I-D_e+xD_e)
+\]
+projects onto exactly \(m\) detections. Table~\ref{tab:counts} uses the squared norm after this projection. The expectation of \(m\) agrees with the sum of the four single-leg probabilities to within \(10^{-10}\) before rounding.
+
+\begin{table}[htbp]
+\centering
+\caption{Full probabilities of simultaneous detections at \(T=1150\) on the uniform graph. The pulse, when present, acts at \(T=575\).}
+\label{tab:counts}
+\small
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Operation & Trial & 0 & 1 & 2 & 3 & 4\\
+\midrule
+Identity & \(A\) & .99986622 & .00004379 & .00008998 & \(2.18\times10^{-12}\) & \(9.57\times10^{-14}\)\\
+Identity & \(Z\) & .41656231 & .58312513 & .00030388 & \(8.68\times10^{-6}\) & \(5.16\times10^{-10}\)\\
+Pulse & \(A\) & .99977850 & .00012602 & .00009548 & \(3.96\times10^{-10}\) & \(1.35\times10^{-10}\)\\
+Pulse & \(Z\) & .41664589 & .58243054 & .00090818 & \(1.54\times10^{-5}\) & \(2.63\times10^{-9}\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\newpage
+\subsection{Map and generator choices}
+\paragraph{Reference mean at fixed eighth-order splittings.}
+For Eq.~\eqref{eq:shift8} we diagonalize \(K\) and \(H^{(8)}\) in the same spin sectors and subtract their means in the order \(c_{\rm ref}-c_8\). The shifts are \(+6.80529\times10^{-5}\) and \(+6.38451\times10^{-5}\). With the same \(F_2\), input, static residual and reference axis, the two directions of the spin cross term acquire opposite phases as in Appendix~\ref{app:modes}. On the primary grid the complex mean squared errors decrease by \(92.93\%\) and \(96.86\%\). These percentages measure the change under a specified intervention. The phase shares in Eq.~\eqref{eq:phasemse} decompose the unmodified error and include other phase effects.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{Complex RMS} & \multicolumn{2}{c}{Axis window error}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Configuration & Grid & Original & Shifted & Original & Shifted\\
+\midrule
+Uniform & Odd  & .025458 & .006769 & .042834 & .000258\\
+        & Even & .025458 & .006770 & .042832 & .000260\\
+Weakened & Odd & .023964 & .004247 & .035779 & .000504\\
+        & Even & .023963 & .004247 & .035773 & .000507\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Map and generator comparisons.}
+Using the coefficients \(X_n\) from Appendix~\ref{app:convergence}, form \(F_m\) by taking the isometric polar factor of \(\sum_{j=0}^m t^j X_j\). For the map comparisons we use \(m=2,4,6,8\) and the reference \(F\). We pair each with \(H^{(6)},H^{(8)},H^{(10)},K\) and either omit or statically add the residual. The residual is recomputed for each map. Storing the two grids separately gives 160 combinations including the two graphs and both residual prescriptions. The four tolerances hold for the last three generators with each map and either residual prescription. The first generator misses both complex tolerances throughout.
+
+A distinct Rayleigh--Ritz calculation uses \(F_m\) on both sides of the microscopic Hamiltonian to obtain
+\[
+ K_{{\rm Ritz},m}=F_m^\dagger(D+tV)F_m/t^2 .
+\]
+For \(m=4,5\) the complex RMS errors are \(0.02650,0.00503\) on the uniform graph and \(0.02624,0.00485\) on the weakened graph. Both constructions change the embedding as well as the generator. The order comparison in Table~\ref{tab:orders} varies only the generator.
+
+For the coupling scan each homogeneous contribution of microscopic order \(j\) to the transport generator at \(t_*\) is multiplied by \((t/t_*)^{j-2}\). The reference invariant subspace is solved afresh for each coupling. The minimum singular value between successive selected subspaces exceeds \(0.9963\). The gap to the next state of the same spin in transport units exceeds \(1.0916\). The scan checks levels at five couplings per configuration. Only \(t_*\) enters Table~\ref{tab:orders}.
+
+\subsection{Frequency selection, grouping and independent checks}
+The three comparisons in Sections~\ref{sec:limits} and~\ref{sec:branches} have different denominators. For the reference extension the narrow-interval limit of \(10\%\) applies to residual \emph{power} compared with that before extension. For a selected continuous Hann bin it applies to a complex amplitude difference divided by the full amplitude at that bin. For a full frequency interval it applies to a coefficient norm relative to the norm of the complete signal within the interval, equivalent to \(R\le0.01\). For a selected bin we require both amplitude magnitudes to exceed \(10^{-8}\). For the interval comparison we require \(W_->10^{-14}\). The frequency regions and candidate upper pairs came from exploratory calculations. The bin for each configuration and coupling was fixed from the selected lines before evaluating the corresponding full transform.
+
+For an isolated term the continuous kernel in Section~\ref{sec:branches} follows by expanding \(2\sin^2(\pi T/L)=1-\cos(2\pi T/L)\) and integrating three exponentials. At \(x=0\) its value is \(1\) and at \(x=\pm1\) it is \(-1/2\). The full integrals include both directions of all spin pairs. A separate calculation checked the selected upper levels in another basis, using a Lanczos subspace followed by diagonalization. The maximum difference in the scaled frequencies was below \(1.01\times10^{-11}\). Direct quadrature on the selected terms reproduced the candidate bins and the maximizing bin in all six cases. For the independent check of the full integral, the nearby coefficients and a bound on the omitted integral were shared with the primary computation.
+
+For the three-graph comparison we repeated the grouping with widths \(10^{-10}\) and \(10^{-9}\) in microscopic units. On C8 the coefficient cutoffs \(10^{-17},10^{-16},10^{-15}\) retained \(1\,690\,093,\ 989\,202,\ 561\,041\) terms. The corresponding sums of absolute omitted coefficients were below \(4.754\times10^{-12},\ 2.986\times10^{-11},\ 1.828\times10^{-10}\). Rebuilding the groups at each cutoff gave \(R(\ell+h)=3.81479\times10^{-6}\) to the precision shown in all six cases. Restoring the omitted frequencies with zero coefficients changed a few group boundaries. Including the absolute bound for the missing amplitudes still gave \(R(\ell+h)<3.81487\times10^{-6}\).
+
+For O6 and O8 a separate construction repeated the matrix assembly, preparation, diagonalization and grouping. The four sampled signal values agreed to within \(7.91\times10^{-14}\). For C8 the main calculation regenerated the eigenpairs, while the check used saved coefficients from a separate run of the same full diagonalization method and an independent calculation of the selected upper subspace. This last comparison tests selection and summation and shares the method for the complete spectrum.
+
+\subsection{Files accompanying this version}
+The Version~1 archive includes the following checks. Commands and software versions are in the accompanying README.
+\begin{itemize}
+\item \texttt{check\_axis.py} evaluates the fixed phase offset from the 513 original calibration samples in \texttt{phase\_reference.csv}.
+\item \texttt{check\_accuracy.py} calculates Table~\ref{tab:accuracy}, both leading-leg sequences, the fixed-coupling control and the phase shares from the two full and two eighth-order traces. The traces contain detector values at their original numerical precision.
+\item \texttt{check\_mean.py} reconstructs the two directions of the coherence and the static term for Eq.~\eqref{eq:shift8}. \texttt{recompute.py} rebuilds the preparation and effective dynamics from the supplied finite matrices and operators.
+\item \texttt{certificate.py} checks the weighted row inequalities of Appendix~\ref{app:convergence} using integer arithmetic on the supplied finite matrices. The analytic steps using these bounds are given in that appendix.
+\item \texttt{band\_figures.py} and \texttt{signal\_figures.py} draw the numerical figures from the supplied data. The network, pulse sequence and diagrams in Appendices~\ref{app:order} and~\ref{app:controls} are drawn directly in the \LaTeX{} sources.
+\item The CSV tables include both grids, the order and coupling scans, the map and residual tests, extension ratios, selected-bin comparisons and the sensitivity of grouped weights. Their column conventions are described in the table directory.
+\end{itemize}
+The matrix calculation starts in the reduced basis of Appendix~\ref{app:numerics}. As a check on Eq.~\eqref{eq:preparation}, the replay evaluates the Gaussian on the invariant band. Outside it, \(|E-E_*|\ge 1/4\) and the filter is smaller than \(e^{-1400}\) at the stated center. The archive supplies the full detector traces and selected spectral data. The programs do not repeat the complete long-time microscopic propagation or every spin-resolved diagonalization.

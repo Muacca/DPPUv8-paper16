@@ -1,0 +1,70 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,array,graphicx}
+\usepackage[margin=26mm]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[hidelinks]{hyperref}
+\usepackage{placeins}
+\graphicspath{{figures/}}
+\hypersetup{pdftitle={Triplet transport and singlet\textendash triplet interference on a finite quaternion gauge\textendash rotor network},pdfauthor={Muacca},pdfsubject={Version 1, first release 2026-12-20}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dd}{\mathrm{d}}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{theorem}[proposition]{Theorem}
+\setlength{\emergencystretch}{1.5em}
+\setcounter{topnumber}{3}
+\renewcommand{\topfraction}{.91}
+\renewcommand{\floatpagefraction}{.80}
+\renewcommand{\bottomfraction}{.70}
+\renewcommand{\textfraction}{.08}
+\raggedbottom
+\title{Triplet transport and singlet--triplet interference on a finite quaternion gauge--rotor network}
+\author{Muacca}
+\date{Version 1\\First release: 2026-12-20}
+\begin{document}
+\maketitle
+\begin{abstract}
+Can a single excitation band describe both where a spin triplet goes and how its phase evolves relative to a singlet?
+We study truncated \(SU(2)\) rotors with a local \(Q_8\) gauge constraint on an eight-vertex network.
+Weakening two opposite edges of the inner cycle by \(2.5\%\) after a local rotation interchanges the most responsive outer edges in each of three late time windows.
+In the middle window the response at the opposite end falls from \(52.04\) to \(1.72\) percentage points.
+For the two symmetrized finite matrices we certify convergence of the canonical generator expansion for the band of shortest six-occupation coverings at \(t=1/16\).
+Every tested even order from two through ten identified the leading leg in all six comparisons.
+With a common preparation from the full Hamiltonian, a second-order map and a static residual, eighth order was the lowest tested order to meet all four accuracy criteria on both configurations used for order selection.
+At this order the late-time root-mean-square error is at most \(0.159\) percentage points for any leg and \(0.0255\) for the complex singlet--triplet signal.
+A splitting within a quartet of triplets accounts for the interchange, whereas the mean frequency relative to the singlet controls a large part of the phase error.
+Weak, fast components of the received signal involve states outside the band.
+On three finite graphs, subtracting two families of interband coherence terms constructed from full eigenpairs leaves less than \(0.43\%\) of the complex coefficient norm in a specified negative-frequency interval.
+\end{abstract}
+\input{sections/introduction}
+\input{sections/model}
+\input{sections/measurements}
+\input{sections/generator}
+\input{sections/accuracy}
+\input{sections/mechanism}
+\input{sections/errors}
+\input{sections/limits}
+\input{sections/branches}
+\input{sections/discussion}
+\FloatBarrier
+\section*{Data and code availability}
+The Version~1 archive (\texttt{DPPUv8-paper16-v1.zip}) contains the article, \LaTeX{} sources, reduced matrices, detector data, numerical tables and Python programs. The README in \texttt{DPPUv8-paper16/} gives the reproduction commands. Appendix~\ref{app:checks} describes the numerical checks and the scope of the programs.
+\section*{Acknowledgments}
+The author acknowledges Claude Opus 5.5, Gemini 4 Neon, GPT Astra 6.3 and Grok 4.7 for assistance in December 2026 with numerical analysis and cross-checks, review of the results and outline, and preparation of the English manuscript and figures. The author takes responsibility for the content and remaining errors.
+
+This work was developed within the informal collaborative project \textbf{DPPU} (\textbf{D}onut-like topology, \textbf{P}lanck-scale compactness, \textbf{P}recession dynamics, \textbf{U}niverse).
+\appendix
+\input{appendices/numerics}
+\input{appendices/convergence}
+\input{appendices/modes}
+\input{appendices/orders}
+\input{appendices/controls}
+\input{appendices/checks}
+\FloatBarrier
+\newpage
+\input{references}
+\end{document}

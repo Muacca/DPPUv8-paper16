@@ -1,0 +1,46 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+ site/.style={circle,draw=black!75,fill=white,inner sep=.6pt,minimum size=4.8mm,font=\small},
+ bond/.style={draw=black!65,line width=.72pt},
+ change/.style={draw=teal!80!black,line width=1.9pt},
+ recv/.style={draw=orange!88!black,double=white,double distance=.75pt,line width=.7pt},
+ note/.style={font=\footnotesize,align=left}]
+\node[anchor=west,font=\small\bfseries] at (-.52,2.52) {(a) Four legs and one cycle};
+\foreach \i/\x/\y in {0/0/0,1/1.58/0,3/2.97/1.12,2/4.36/0,5/2.97/-1.12,6/5.94/0,7/2.97/1.91,4/2.97/-1.91}
+  \coordinate (n\i) at (\x,\y);
+\draw[bond] (n0)--(n1)--(n5)--(n4) (n7)--(n3)--(n2);
+\draw[change] (n1)--(n3) (n2)--(n5);
+\draw[recv] (n2)--(n6);
+\foreach \i in {1,2,3,4,5,6,7} \node[site] at (n\i) {\i};
+\node[site,fill=black!85,text=white] at (n0) {0};
+\node[note,anchor=north] at (.29,-.33) {rotation};
+\node[note,anchor=north] at (5.22,-.33) {receiver};
+\node[note,text=teal!75!black] at (1.32,1.04) {\(13\)};
+\node[note,text=teal!75!black] at (4.62,-1.04) {\(25\)};
+\begin{scope}[xshift=7.08cm]
+\node[anchor=west,font=\small\bfseries] at (0,2.52) {(b) Shells at zero coupling};
+\draw[-{Latex[length=1.6mm]},thin] (.47,-1.98)--(.47,1.84) node[left,font=\footnotesize]{\(D\)};
+\foreach \y/\e in {-1.41/{-\tfrac12},0/{0},1.41/{+\tfrac12}}
+  \node[anchor=east,font=\small] at (.38,\y) {\(\e\)};
+\draw[thick,orange!88!black] (.65,1.41)--(2.06,1.41);
+\draw[very thick,teal!75!black] (.65,0)--(2.06,0);
+\draw[thick,blue!45!black] (.65,-1.41)--(2.06,-1.41);
+\node[note,anchor=west] at (2.15,1.41) {Upper shell, \(376\) states\\\(N=4\) and \(N=8\)};
+\node[note,anchor=west] at (2.15,0) {\textbf{Main band}, \(160\) states\\\(N=6\), eight coverings\\\textcolor{teal!75!black}{Routing quartet \(\mathcal T^{(6)}\)}};
+\node[note,anchor=west] at (2.15,-1.41) {Lower shell, \(70\) states\\\(N=8\), one covering\\\textcolor{blue!45!black}{Added quartet \(\mathcal T^{(8)}\)}};
+\end{scope}
+\begin{scope}[yshift=-2.87cm]
+\node[note,anchor=west] (prep) at (-.52,0) {Uniform\\preparation};
+\node[note] (rotate) at (2.72,0) {Rotate\\at \(0\)};
+\node[note] (prop) at (4.93,0) {Evolve\\for \(T/2\)};
+\node[note] (pulse) at (7.55,0) {Optional\\phase pulse};
+\node[note] (second) at (10.14,0) {Evolve\\for \(T/2\)};
+\node[note] (read) at (12.65,0) {Read\\legs or \(z\)};
+\foreach \p/\q in {prep/rotate,rotate/prop,prop/pulse,pulse/second,second/read}
+  \draw[-{Latex[length=1.6mm]},black!65] (\p.east)--(\q.west);
+\end{scope}
+\end{tikzpicture}
+\caption{The eight-vertex graph and the three shells closest to the band of interest. The rotation at \(0\) precedes any change to the two heavy edges. The double line marks the receiver. Energies in (b) are measured from \(-3/2\) in microscopic units. Counts refer to the reduced space at zero magnetization (Appendix~\ref{app:numerics}). The two quartets originate in distinct shells. The optional pulse is used only in the experiment of Appendix~\ref{app:modes}.}
+\label{fig:network}
+\end{figure}

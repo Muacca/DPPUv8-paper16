@@ -1,0 +1,41 @@
+\FloatBarrier
+\section{Transport and phase in the same approximation}\label{sec:accuracy}
+
+\subsection{An interchange of the leading legs}
+We compare the unpulsed responses with the source, observation times and detectors held fixed. The first two panels of Fig.~\ref{fig:signal} show the mean \(y_e\) on each leg in each window. On the uniform graph the largest response moves from \(01\) to \(26\) and back to \(01\). Weakening the opposite edges reverses this sequence to \(26,01,26\). Both the full evolution and the eighth-order approximation give these two sequences.
+
+The scale of the interchange is as important as the ordering. In the middle window the uniform receiver response of \(52.042\) pp falls to \(1.724\) pp under weakening. The corresponding eighth-order values are \(51.867\) and \(1.699\) pp. In the two outer windows the full receiver response instead rises from \(2.252\) to \(32.983\) pp and from \(1.316\) to \(40.224\) pp. Part of the response is now on the side legs. In particular, the mean on \(37\) in the first window rises above \(20\) pp. A description that simply exchanges the two ends of the graph would miss this redistribution.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.96\linewidth]{signal.pdf}
+\caption{Two measurements with the same post-rotation Hamiltonian. (a,b) Mean change in local triplet detection probability between the \(Z\) and \(A\) trials, in percentage points. Neighboring bars compare full and eighth-order evolution. The leading leg in each window changes between (a) and (b). (c) Perpendicular component of the complex difference between the \(+\) and \(-\) trials for the weakened graph in the last window. Both curves use the axis in Eq.~\eqref{eq:fixedaxis}.}
+\label{fig:signal}
+\end{figure}
+
+\subsection{How closely does the receiver follow?}
+In the final window after weakening, the mean modulus of the complex signal is \(0.54104\) in full evolution and \(0.54055\) at eighth order. The near agreement of these two numbers hides a visible displacement of the perpendicular component in Fig.~\ref{fig:signal}(c). Its mean is \(-0.19881\) in the full calculation and \(-0.23459\) in the approximation. We retain this displacement when scoring the signal. In particular, we do not calibrate a second phase reference after the change of couplings.
+
+\begin{table}[htbp]
+\centering
+\caption{Errors of the eighth-order prescription in Eq.~\eqref{eq:frozen} relative to full evolution. The first column of errors gives the largest of four leg RMS errors. Window errors are maxima of absolute signed means over all windows and either four legs or two fixed-axis components. All columns use the primary odd grid. The complex RMS includes late samples even when \(|z|\) is small.}
+\label{tab:accuracy}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Configuration & Leg RMS (pp) & Leg window (pp) & Complex RMS & Axis window\\
+\midrule
+Uniform  & 0.1310 & 0.1858 & 0.02546 & 0.04283\\
+Weakened & 0.1589 & 0.1824 & 0.02396 & 0.03578\\
+\midrule
+Upper limit & 3 & 3 & 0.10 & 0.10\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All four errors in Table~\ref{tab:accuracy} lie within the tolerances of Section~\ref{sec:measurements}. The same comparisons pass on the interleaved grid. The last two columns measure errors in the complex plane. They remain well defined through amplitude minima where an error in the argument alone would become unstable.
+
+\subsection{Does the model need the changed couplings?}
+One way to quantify the size of the effect is to keep the entire uniform eighth-order prediction and score it against the full weakened evolution. For this comparison we pool the squared errors with equal weights for all four legs and all late times. The pooled RMS is \(23.94\) pp, and the complex RMS is \(0.5024\). Recomputing the generator and map from the weakened Hamiltonian reduces these to \(0.1030\) pp and \(0.0240\). The pooled leg error can be smaller than the maximum in Table~\ref{tab:accuracy} because it also includes the less affected legs.
+
+The calculation thus resolves a change much larger than its own error in either measurement. To understand the origin of this sensitivity we turn to the frequencies of the states excited by the local rotation.

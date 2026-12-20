@@ -1,0 +1,55 @@
+\FloatBarrier
+\section{Triplet splittings and the mean frequency relative to the singlet}\label{sec:mechanism}
+
+\subsection{Two combinations of the same four frequencies}
+Consider the lowest singlet and the four lowest triplets within the main band. With \(\epsilon=(E-E_*)/t^2\) write
+\begin{equation}\label{eq:quartet}
+ \omega_j=\epsilon_{{\rm T},j}-\epsilon_{\rm S}=c+\eta_j,\qquad
+ c=\tfrac14\sum_{j=1}^4\omega_j,\qquad \sum_{j=1}^4\eta_j=0 .
+\end{equation}
+Each mode counts once, including members of a degenerate pair. We use \(c_n\) for the mean at order \(n\). An overall phase on a total-spin sector cancels in every matrix element of the scalar detector \(D_e\) within that sector. Thus the motion due to the quartet in a leg measurement involves differences \(\eta_j-\eta_k\). In the cross terms of Eq.~\eqref{eq:receiver}, the same triplets can interfere with the singlet. There the common phase \(cT\) survives.
+
+\subsection{Why the leading leg changes}
+Projecting four local disturbances onto this quartet fixes a basis indexed by the legs in the order \(01,37,26,45\) (Appendix~\ref{app:modes}). In this basis the restriction of the eighth-order generator takes the form
+\begin{equation}\label{eq:four}
+ H_{\rm leg}=dI+aA_{\rm leg}+bB_{\rm leg}+\kappa A_{\rm leg}B_{\rm leg}.
+\end{equation}
+Here \(A_{\rm leg}=(12)(34)\) and \(B_{\rm leg}=(14)(23)\) permute the four \emph{positions} in the list. Each takes a leg to a neighbor, and their product takes it to the opposite leg. From a unit input on \(01\), let \(p_e^{\rm leg}(T)\) denote the squared amplitude on leg \(e\) in this ideal four-dimensional problem. The two end weights obey
+\begin{equation}\label{eq:beats}
+ p_{01}^{\rm leg}-p_{26}^{\rm leg}=
+ \cos[(a+b)T]\,\cos[(a-b)T]\,\cos(2\kappa T).
+\end{equation}
+
+For uniform couplings \(a=b=0.01502618\) and \(\kappa=0.00146268\) to the displayed precision. Weakening the two bonds changes these to \(a=0.01338641\), \(b=0.01602260\) and \(\kappa=0.00143266\). The middle pair of eigenvalues splits by \(2|a-b|=0.00527237\). This small splitting introduces a slow beat. Its first zero at \(T=\pi/(2|a-b|)\simeq595.86\) precedes all three observation windows.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.95\linewidth]{quartet.pdf}
+\caption{Effect of lifting the degeneracy of the middle pair. (a) The factor \(\cos[(a-b)T]\) stays at one for equal couplings. With opposite-edge weakening it changes sign before the three shaded windows. (b) The product in Eq.~\eqref{eq:beats} on an expanded time scale. Positive values favor the starting leg. The weights refer to the ideal quartet, with unit total probability.}
+\label{fig:quartet}
+\end{figure}
+
+In both configurations the sum factor has signs \(-,+,-\) in the three windows, and the opposite-leg factor is negative throughout them. Only the difference factor changes sign between configurations (Fig.~\ref{fig:quartet}). Computing all four ideal window means also gives the leading legs in Fig.~\ref{fig:signal}. The actual response in that figure includes dressing, projection onto the physical detectors and contributions from the rest of the band. In particular, the ideal weights cannot be interpreted as local detection rates.
+
+A separate experiment tests the redistribution predicted by the ideal model. A midpoint phase reversal on \(37\) and \(45\) cancels the two neighbor terms of the ideal generator and leaves \(p_{26}^{\rm leg}=\sin^2(\kappa T)\). In full uniform evolution we applied the physical pulse at \(T=575\) and read the legs at \(1150\). Relative to uninterrupted evolution, \(y_{26}\) increased by \(52.990\) pp while \(y_{01}\) decreased by \(51.911\) pp. The physical pulse acts in the full space, including modes outside the quartet. This test alone does not fix the sign of \(\kappa\). Appendix~\ref{app:modes} gives the distinct approximation used for the pulse experiment.
+
+\subsection{Phase error at nearly equal moduli}
+For the uniform and weakened graphs respectively, \(c_8=2.53339706\) and \(2.52505805\). Taking approximation minus full result, we find
+\[
+ \max_j|\delta\eta_j|=(4.93,5.53)\times10^{-7},\qquad
+ \delta c=(-6.81,-6.38)\times10^{-5}.
+\]
+The mean error is over a hundred times the largest centered error. At \(T=1045\) it contributes \(-0.0711\) and \(-0.0667\) radians to the phases of the positive-frequency terms in Eq.~\eqref{eq:quartet}. The argument of their sum with other components need not change by this amount.
+
+To quantify the contribution from relative phase without dividing by a small signal, let \(v\) be the approximate complex value and \(z\) the full value. We use
+\begin{equation}\label{eq:phasemse}
+ |v-z|^2=(|v|-|z|)^2+2\bigl(|v||z|-\operatorname{Re}(vz^*)\bigr).
+\end{equation}
+The second term is an amplitude-weighted measure of phase mismatch, continuous even at a zero of either amplitude. It accounts for \(96.48\%\) and \(98.43\%\) of the respective late mean squared errors. This decomposition includes every source of phase error. A selective change to the generator can test the importance of the mean alone.
+
+\subsection{Changing the mean while preserving all splittings}
+As a control we start from the sixth-order generator and shift its entire spin-one block of dimension 72 by a constant,
+\begin{equation}\label{eq:shift}
+ H_{\rm shift}=H^{(6)}+(c_8-c_6)P_1^{\rm spin}.
+\end{equation}
+This sets the mean to the eighth-order value without changing any triplet eigenvector or spacing. The shift follows from the two truncations alone. The leg responses are invariant under this change, as confirmed to within \(1.1\times10^{-10}\) pp. Yet the complex RMS error falls from \(0.16654\) to \(0.04910\) on the uniform graph and from \(0.16044\) to \(0.03594\) on the weakened graph. Correcting one frequency removes much of the discrepancy. The remaining difference from Table~\ref{tab:accuracy} shows how much precision would be lost by making only this correction.

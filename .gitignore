@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+/LaTeX/*.aux
+/LaTeX/*.out
+/LaTeX/*.log
+/LaTeX/*.synctex.gz
+/LaTeX/main.pdf

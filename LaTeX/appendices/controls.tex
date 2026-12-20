@@ -1,0 +1,116 @@
+\section{Reduced descriptions and additional controls}\label{app:controls}
+
+\subsection{Uniform reconstruction and the sign of the opposite-leg coupling}
+The uniform leg response was already available for reconstruction when we computed the sixth-order approximation. The long complex trace used the two additional quarter-turn inputs.
+In the central window the mean of \(|z|\) is 0.62366 in full evolution and 0.62305 at sixth order.
+Yet the perpendicular means are 0.17723 and 0.43014.
+This discrepancy motivates a control in which the modulus agrees exactly while the relative phase changes.
+
+In the three-line model of Appendix~\ref{app:modes}, we replace \(\kappa\) by \(k\in\{+\kappa,0,-\kappa\}\) in Eq.~\eqref{eq:three-lines}, keeping \(A_0,c,j\) fixed at the values obtained for the positive sign. Reversing \(k\) conjugates the bracket in that equation and leaves the modulus invariant. The ideal leg weights of Section~\ref{sec:mechanism} also agree for the two signs.
+
+\begin{table}[htbp]
+\centering
+\caption{Three-line control for the uniform signal. The RMS uses all late primary samples. The other columns give means over \(1025\le T\le1065\) after the common phase rotation for the two quadratures.}
+\label{tab:sign}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\(k\)&Complex RMS&Parallel&Perpendicular&Mean modulus\\
+\midrule
+\(+\kappa\)&0.056631& \(+0.59534\)& \(+0.17969\)&0.62273\\
+\(0\)&0.517376& \(-0.00552\)& \(+0.01814\)&0.01901\\
+\(-\kappa\)&0.719880& \(-0.59588\)& \(-0.17813\)&0.62273\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The quadratures distinguish the signs under this source, receiver and amplitude convention (Table~\ref{tab:sign}).
+The comparison uses full frequencies and an early amplitude fit. It cannot determine the sign of an individual microscopic edge or single out a virtual path.
+A separate reconstruction of \(y_{26}\) with calibrated ideal leg weights gave late RMS errors of 1.13524 pp with the opposite-leg term and 35.98830 pp without it.
+The calibration intervals differed (\(0\) to \(720\) and \(0\) to \(150\), respectively), so this pair also lies outside the order comparison.
+
+\subsection{Four triplets and a reference singlet}
+We next ask how much of the measured signal survives projection onto five states.
+We use the sixth-order band Hamiltonian, select the four triplets with largest total squared overlap with the four local vectors in \(X_{\rm loc}\) of Appendix~\ref{app:modes}, and add the singlet with largest overlap with \(X_A\).
+We project the sources and the physical detectors onto these five states, without renormalization or a stationary residual.
+This procedure retains detector matrix elements omitted by the ideal leg weights derived at eighth order in Section~\ref{sec:mechanism}.
+
+\begin{table}[htbp]
+\centering
+\caption{Five-state projection at sixth order on the primary grid. Errors use the definitions of Table~\ref{tab:orders}. The sequence lists the leg of largest mean response in each window.}
+\label{tab:reduced}
+\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Configuration & Leading legs & \(R_y\) (pp)& \(W_y\) (pp)& \(R_z\)& \(W_z\)\\
+\midrule
+Uniform & \(01\to26\to01\) &1.70936&2.74058&0.17067&0.25488\\
+Opposite-edge weakening & \(26\to01\to26\) &1.63955&2.50093&0.16284&0.26085\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The five-state projection gives both leading-leg sequences and satisfies both leg tolerances (Table~\ref{tab:reduced}).
+It misses both complex tolerances.
+With the full sixth-order band and the same omission of the residual, \(R_y\) falls to 0.12791 pp and 0.13116 pp, respectively.
+The stationary residual in Table~\ref{tab:orders} changes those values to 0.14779 pp and 0.18538 pp.
+
+\subsection{Which of two nearby peaks is higher?}
+We now weaken the two edges \(15,25\) that meet at site \(5\) (Fig.~\ref{fig:adjacent}).
+Both weights change to \(39/40\) immediately after the source rotation.
+This geometry and the statistic differ from the opposite-edge test.
+For each trace we subtract the sampled maximum of \(y_{26}\) over \([920,970]\) from that over \([995,1045]\), using 1\,601 samples per window at spacing \(1/32\).
+Positive differences favor the later peak.
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[c]{.40\linewidth}
+\centering
+\begin{tikzpicture}[x=.86cm,y=.77cm,
+ site/.style={circle,draw=black!75,fill=white,minimum size=4.5mm,inner sep=.6pt,font=\small}]
+\foreach \i/\x/\y in {0/0/0,1/1.5/0,3/2.9/1.1,2/4.3/0,5/2.9/-1.1,6/5.8/0,7/2.9/2.04,4/2.9/-2.04}
+ \coordinate (n\i) at (\x,\y);
+\draw[black!65,line width=.72pt] (n0)--(n1)--(n3)--(n2) (n3)--(n7) (n5)--(n4);
+\draw[teal!80!black,line width=1.9pt] (n1)--(n5)--(n2);
+\draw[orange!88!black,double=white,double distance=.75pt,line width=.7pt] (n2)--(n6);
+\foreach \i in {1,...,7} \node[site] at (n\i) {\i};
+\node[site,fill=black!85,text=white] at (n0) {0};
+\node[teal!80!black,font=\footnotesize] at (1.59,-1.01) {\(15\)};
+\node[teal!80!black,font=\footnotesize] at (4.21,-1.01) {\(25\)};
+\end{tikzpicture}
+\caption{Adjacent-edge weakening. Heavy links meet at \(5\). The double line marks the receiver.}
+\label{fig:adjacent}
+\end{minipage}\hfill
+\begin{minipage}[c]{.57\linewidth}
+\centering
+\captionof{table}{Later minus earlier peak height (pp). Each column uses its own eigenpairs. The full microscopic difference is \(+2.09298\) pp.}
+\label{tab:adjacent}
+\small
+\setlength{\tabcolsep}{3.3pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Model & Sixth order & Full levels\\
+\midrule
+Ideal legs & \(-0.53561\)& \(-0.56127\)\\
+Four plus one & \(-0.54068\)& \(-0.56642\)\\
+Four plus all singlets & \(-0.53872\)& \(-0.56475\)\\
+Entire band & \(+2.25553\)& \(+2.22408\)\\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{figure}
+
+For the adjacent-edge test we reconstruct the leg basis from the four selected modes of this configuration by polar decomposition. We evolve the resulting four-dimensional matrix without imposing the permutation symmetry of Eq.~\eqref{eq:four}. For the ideal legs we scale the weights by 100 times the quartet weight in \(X_Z\).
+For the other rows we project each source and detector.
+Even with full eigenpairs, the quartet and all 40 main-band singlets put the larger peak first.
+Adding the other 68 triplets reverses this ordering (Table~\ref{tab:adjacent}).
+Every sign is unchanged if we retain only even or only odd samples of the \(1/32\) grid.
+
+For a decomposition at common times, we now fix the two maxima of the full trace, at \(944.21875\) and \(1021.21875\).
+The quartet contributes \(-0.58769\) pp to the difference and the singlets \(+0.00023\) pp.
+The 68 other triplets contribute \(+2.78130\) pp including interference within that group.
+Their cross term with the quartet contributes \(+0.02431\) pp and all terms involving states outside the band together contribute \(-0.12516\) pp.
+The scalar triplet detector has no cross term between total spins zero and one.
+The higher second peak thus depends chiefly on the response within the additional triplets.
+Correctly predicting which leg leads in broad windows does not ensure that a quartet resolves the relative heights of nearby peaks.
+\FloatBarrier
